@@ -1,6 +1,6 @@
 # Latency-Aware Bid Scoring in an LLM Auction Scheduler
 
-Artifact for CSCI 5306 Milestone 3. An LLM auction scheduler in which each bid is penalised by the measured round-trip time between the job's data home and the bidding agent.
+Artifact for CSCI 5306 Milestone 3. An LLM auction scheduler in which each bid is penalized by the measured round-trip time between the job's data home and the bidding agent.
 
 ## Layout
 
