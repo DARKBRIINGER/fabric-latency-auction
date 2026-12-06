@@ -1,0 +1,175 @@
+{
+  "name": "PydanticAI Agent Slice",
+  "description": "Builds a slice of N agent VMs on FABNetv4, each running a PydanticAI structured-output bidder (SWARM's LlmBidder pattern) against the FABRIC LLM gateway, and verifies one bid. Keep the slice on Stop and drive bidding rounds + analysis from the bundled notebook.",
+  "description_long": "<p>An educational weave in two parts, built for the FABRIC Tips &amp; Tricks webinar <i>When the Scheduler Becomes a Swarm</i>.</p><p><b>1 &middot; This weave builds the agent slice.</b> <code>AGENT_COUNT</code> small Ubuntu VMs (default 3), co-located, each on FABNetv4. On every VM it installs PydanticAI, uploads the agent (<code>tools/bid_agent.py</code>) and its endpoint settings, verifies the FABNetv4 address and route on the VM, checks the LLM endpoint answers, and proves the path with one self-test bid. It then monitors the slice. With <b><code>KEEP_SLICE</code></b> on, Stop leaves the slice running; with <b><code>REUSE_EXISTING</code></b> on, a later Run adopts that slice (re-install only) instead of provisioning.</p><p><b>2 &middot; The notebook runs the agents.</b> <code>pydantic_agents.ipynb</code> finds the slice, hands every agent the same pool of jobs, collects their structured bids in parallel, and shows the bid matrix, who wins which job type, LLM-vs-fallback counts and reasoning time. Run more rounds with your own jobs or another gateway model, and delete the slice when done.</p><p><b>What an agent is:</b> each VM advertises a resource profile (CPU-heavy, memory-heavy, GPU, DTN-attached &mdash; like SWARM's <code>agent_profiles.json</code>). For every job it asks the model for a <b>structured bid</b>, a Pydantic model <code>Bid(score 0..100, explanation)</code>, through a PydanticAI <code>Agent</code> on an OpenAI-compatible endpoint (the FABRIC LLM gateway by default). If the call fails it falls back to an analytic cost, as SWARM does (<code>LLM_COST_FALLBACK</code>). In SWARM the bid becomes the scheduling cost: <code>cost = 100 &minus; score</code>.</p><p><b>Prerequisites:</b> a FABRIC LLM gateway API key (LoomAI Settings &rarr; AI, or the FABRIC Credential Manager) as <code>LLM_API_KEY</code>, or via the <code>FABRIC_LLM_API_KEY</code> / <code>OPENAI_API_KEY</code> environment variable. <b>Runtime:</b> 5&ndash;8 minutes to build; a bidding round takes ~20&ndash;60 s.</p><p><b>Learn more:</b> <code>weave.md</code> (spec + webinar walkthrough) and <a href=\"https://swarm-workflows.org/\">swarm-workflows.org</a>.</p>",
+  "run_script": "weave.sh",
+  "log_file": "weave.log",
+  "tags": [
+    "loomai:weave",
+    "swarm",
+    "pydantic-ai",
+    "llm",
+    "fabric-llm-gateway",
+    "scheduling"
+  ],
+  "args": [
+    {
+      "name": "SLICE_NAME",
+      "label": "Slice Name",
+      "type": "string",
+      "required": true,
+      "default": "pydantic-agents",
+      "description": "Name for the FABRIC slice"
+    },
+    {
+      "name": "AGENT_COUNT",
+      "label": "Number of agents (VMs)",
+      "type": "number",
+      "required": false,
+      "default": 3,
+      "description": "How many agent VMs to create (1-8). Each VM is one PydanticAI agent."
+    },
+    {
+      "name": "LLM_BASE_URL",
+      "label": "LLM endpoint (OpenAI-compatible)",
+      "type": "string",
+      "required": false,
+      "default": "https://ai.fabric-testbed.net/v1",
+      "description": "FABRIC LLM gateway by default. Any OpenAI-compatible /v1 endpoint works (vLLM, Ollama, LiteLLM)."
+    },
+    {
+      "name": "LLM_MODEL",
+      "label": "Model",
+      "type": "string",
+      "required": false,
+      "default": "gpt-oss-20b",
+      "description": "Model id served by the endpoint. Must honour structured (tool/JSON) output and answer in a few seconds."
+    },
+    {
+      "name": "LLM_API_KEY",
+      "label": "LLM API key",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "description": "Bearer key for the endpoint. Leave empty to use FABRIC_LLM_API_KEY or OPENAI_API_KEY from the environment."
+    },
+    {
+      "name": "GATEWAY_FABNET_IP",
+      "label": "Gateway FABNet address (fallback)",
+      "type": "string",
+      "required": false,
+      "default": "10.141.1.2",
+      "description": "If a VM cannot reach the endpoint hostname over its public path, map the hostname to this FABNet address in /etc/hosts. Leave empty to disable."
+    },
+    {
+      "name": "KEEP_SLICE",
+      "label": "Keep slice on Stop",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "On (default): Stop leaves the slice running so the notebook can keep using the agents. Off: Stop (or a failure) deletes the slice this run created."
+    },
+    {
+      "name": "REUSE_EXISTING",
+      "label": "Reuse an existing slice",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "If a slice named SLICE_NAME already exists (e.g. kept by a previous run), adopt it: re-install the agents and re-verify instead of provisioning. Off = refuse to touch an existing slice."
+    },
+    {
+      "name": "MONITOR_INTERVAL",
+      "label": "Monitor Interval (seconds)",
+      "type": "number",
+      "required": false,
+      "default": 60,
+      "description": "How often to check slice health and that the LLM endpoint still answers"
+    }
+  ],
+  "format": "fabric-slice-v1",
+  "nodes": [
+    {
+      "name": "agent-1",
+      "site": "@agents",
+      "cores": 2,
+      "ram": 8,
+      "disk": 10,
+      "image": "default_ubuntu_22",
+      "components": [
+        {
+          "name": "FABNET",
+          "model": "NIC_Basic"
+        }
+      ]
+    },
+    {
+      "name": "agent-2",
+      "site": "@agents",
+      "cores": 2,
+      "ram": 8,
+      "disk": 10,
+      "image": "default_ubuntu_22",
+      "components": [
+        {
+          "name": "FABNET",
+          "model": "NIC_Basic"
+        }
+      ]
+    },
+    {
+      "name": "agent-3",
+      "site": "@agents",
+      "cores": 2,
+      "ram": 8,
+      "disk": 10,
+      "image": "default_ubuntu_22",
+      "components": [
+        {
+          "name": "FABNET",
+          "model": "NIC_Basic"
+        }
+      ]
+    }
+  ],
+  "networks": [
+    {
+      "name": "fabnet-agent-1",
+      "type": "FABNetv4",
+      "interfaces": [
+        "agent-1-FABNET-p1"
+      ],
+      "l3_config": {
+        "mode": "auto",
+        "route_mode": "default_fabnet",
+        "custom_routes": [],
+        "default_fabnet_subnet": "10.128.0.0/10"
+      }
+    },
+    {
+      "name": "fabnet-agent-2",
+      "type": "FABNetv4",
+      "interfaces": [
+        "agent-2-FABNET-p1"
+      ],
+      "l3_config": {
+        "mode": "auto",
+        "route_mode": "default_fabnet",
+        "custom_routes": [],
+        "default_fabnet_subnet": "10.128.0.0/10"
+      }
+    },
+    {
+      "name": "fabnet-agent-3",
+      "type": "FABNetv4",
+      "interfaces": [
+        "agent-3-FABNET-p1"
+      ],
+      "l3_config": {
+        "mode": "auto",
+        "route_mode": "default_fabnet",
+        "custom_routes": [],
+        "default_fabnet_subnet": "10.128.0.0/10"
+      }
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+PydanticAI Agent Slice — build
+  slice:     pydantic-agents-e6tl   run-id: 20260907-155650-313
+  KEEP_SLICE=true — Stop deletes the slice only if this run creates it and KEEP_SLICE is off
+  agents:    3
+  endpoint:  https://ai.fabric-testbed.net/v1   model: gpt-oss-20b
+  Provisioning + install takes 5-8 minutes. Then open pydantic_agents.ipynb to run the agents.
+
+This weave will: create 3 agent VM(s) on FABNetv4, install PydanticAI on each, and verify one bid against gpt-oss-20b at https://ai.fabric-testbed.net/v1. Bidding rounds run from pydantic_agents.ipynb.
+Options: KEEP_SLICE=on (Stop keeps the slice), REUSE_EXISTING=off.
+Typical time: 3-5 min provisioning + 1-2 min install.
+
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Step 1/4 — Creating slice 'pydantic-agents-e6tl' with 3 agents...
+### PROGRESS: Step 2/4 — Submitting slice to FABRIC (3-5 minutes)...
+Waiting for slice . Slice state: StableOK
+Waiting for ssh in slice . ssh successful
+Running post boot config ... Running post boot config threads ...
+Post boot config agent-2, Done! (4 sec)
+Post boot config agent-3, Done! (7 sec)
+Post boot config agent-1, Done! (7 sec)
+Saving fablib data...  Done!
+Done!
+### PROGRESS: Step 2/4 — Waiting for SSH on all nodes...
+Waiting for slice . Slice state: StableOK
+Waiting for ssh in slice . ssh successful
+  agent-1  mgmt 2001:400:a100:3030:f816:3eff:fe07:778d   fabnet 10.129.135.2  site STAR
+  agent-2  mgmt 192.5.67.225                             fabnet 10.141.140.2  site SRI
+  agent-3  mgmt 2001:400:a100:3020:f816:3eff:fe13:607f   fabnet 10.133.1.2  site WASH
+### PROGRESS: Step 3/4 — Installing PydanticAI + checking the LLM endpoint on 3 nodes (~1-2 min)...
+  agent-1: pydantic-ai 2.40.0 on Python 3.10.12 · ### PROGRESS: [agent-1] Checking LLM endpoint https://ai.fabric-testbed.net/v1 ... · endpoint OK (HTTP 200, key accepted)
+  agent-2: pydantic-ai 2.40.0 on Python 3.10.12 · ### PROGRESS: [agent-2] Checking LLM endpoint https://ai.fabric-testbed.net/v1 ... · endpoint OK (HTTP 200, key accepted)
+  agent-3: pydantic-ai 2.40.0 on Python 3.10.12 · ### PROGRESS: [agent-3] Checking LLM endpoint https://ai.fabric-testbed.net/v1 ... · endpoint OK (HTTP 200, key accepted)
+### PROGRESS: Step 4/4 — Self-test: one structured bid from agent-1 via gpt-oss-20b...
+  Bid(score=95.0, explanation="The agent has ample resources and low load, making it an excellent fit for the small CPU‑bound job.") in 1.99s
+  In SWARM a bid becomes the scheduling cost the consensus round compares:  cost = 100 - score
+
+### PROGRESS: READY! 3 PydanticAI agents are built and waiting for jobs.
+  Next: open pydantic_agents.ipynb in this directory — it finds this slice, runs bidding rounds, and plots the results. CLI alternative:  python3 pydantic_agents.py round
+  Stop leaves the slice running (KEEP_SLICE); delete it later with  python3 pydantic_agents.py stop pydantic-agents-e6tl  or pa.stop() in the notebook.
+  Agents:
+    ssh -i /home/fabric/work/fabric_config/slice_keys/default/slice_key -F /home/fabric/work/fabric_config/ssh_config ubuntu@2001:400:a100:3030:f816:3eff:fe07:778d
+    ssh -i /home/fabric/work/fabric_config/slice_keys/default/slice_key -F /home/fabric/work/fabric_config/ssh_config ubuntu@192.5.67.225
+    ssh -i /home/fabric/work/fabric_config/slice_keys/default/slice_key -F /home/fabric/work/fabric_config/ssh_config ubuntu@2001:400:a100:3020:f816:3eff:fe13:607f
+### PROGRESS: Monitoring every 60s (click Stop to tear down)...
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.01s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.02s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.78s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.79s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.01s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.82s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.06s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.01s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.01s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.01s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.01s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.97s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.8s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.01s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.01s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.01s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.97s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.96s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.96s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.97s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.97s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.93s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.97s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.01s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.96s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.97s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.97s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.07s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.01s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.1s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.01s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.08s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.02s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.11s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.01s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.01s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.01s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.07s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.97s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.01s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.1s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.01s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.99s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.0s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 1.98s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.02s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.04s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.02s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.03s (score 95.0)
+User: kthare10@email.unc.edu bastion key is valid!
+Configuration is valid
+### PROGRESS: Healthy — 3 nodes StableOK; LLM bid from agent-1 in 2.02s (score 95.0)

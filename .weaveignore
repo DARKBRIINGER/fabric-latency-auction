@@ -1,0 +1,8 @@
+# Files excluded when publishing this weave
+weave.log
+results/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.env
+.DS_Store

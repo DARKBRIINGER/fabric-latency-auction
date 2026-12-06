@@ -1,0 +1,22 @@
+{
+  "rtt_matrix": {
+    "agent-1->agent-2": 16.205,
+    "agent-1->agent-3": 103.708,
+    "agent-2->agent-1": 15.963,
+    "agent-2->agent-3": 90.598,
+    "agent-3->agent-1": 103.538,
+    "agent-3->agent-2": 90.604
+  },
+  "arms": [
+    {
+      "arm": "blind",
+      "mean_assigned_rtt_ms": -1,
+      "cross_site_rate": 0.0
+    },
+    {
+      "arm": "aware",
+      "mean_assigned_rtt_ms": -1,
+      "cross_site_rate": 0.0
+    }
+  ]
+}

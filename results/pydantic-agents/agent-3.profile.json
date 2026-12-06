@@ -1,0 +1,12 @@
+{
+  "agent_id": "agent-3",
+  "kind": "gpu",
+  "load": 0.4,
+  "capacities": {
+    "core": 16,
+    "ram": 128,
+    "disk": 500,
+    "gpu": 2
+  },
+  "dtns": []
+}

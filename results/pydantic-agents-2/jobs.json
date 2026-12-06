@@ -1,0 +1,257 @@
+[
+  {
+    "id": "job-01",
+    "type": "cpu_bound",
+    "data_in": [],
+    "data_out": [],
+    "wall_time": 90,
+    "capacities": {
+      "core": 16,
+      "ram": 16,
+      "disk": 20,
+      "gpu": 0
+    },
+    "data_home": "agent-2",
+    "round_nonce": "023590c5b336"
+  },
+  {
+    "id": "job-02",
+    "type": "ram_bound",
+    "data_in": [],
+    "data_out": [],
+    "wall_time": 20,
+    "capacities": {
+      "core": 2,
+      "ram": 200,
+      "disk": 50,
+      "gpu": 0
+    },
+    "data_home": "agent-3",
+    "round_nonce": "023590c5b336"
+  },
+  {
+    "id": "job-03",
+    "type": "gpu",
+    "data_in": [],
+    "data_out": [],
+    "wall_time": 10,
+    "capacities": {
+      "core": 8,
+      "ram": 64,
+      "disk": 100,
+      "gpu": 1
+    },
+    "data_home": "agent-1",
+    "round_nonce": "023590c5b336"
+  },
+  {
+    "id": "job-04",
+    "type": "dtn",
+    "data_in": [
+      {
+        "name": "dtn4",
+        "file": "/var/tmp/outgoing/file500M.txt"
+      }
+    ],
+    "data_out": [
+      {
+        "name": "dtn4",
+        "file": "/var/tmp/incoming/result.txt"
+      }
+    ],
+    "wall_time": 20,
+    "capacities": {
+      "core": 2,
+      "ram": 8,
+      "disk": 200,
+      "gpu": 0
+    },
+    "data_home": "agent-2",
+    "round_nonce": "023590c5b336"
+  },
+  {
+    "id": "job-05",
+    "type": "small",
+    "data_in": [],
+    "data_out": [],
+    "wall_time": 20,
+    "capacities": {
+      "core": 2,
+      "ram": 2,
+      "disk": 10,
+      "gpu": 0
+    },
+    "data_home": "agent-3",
+    "round_nonce": "023590c5b336"
+  },
+  {
+    "id": "job-06",
+    "type": "cpu_bound",
+    "data_in": [],
+    "data_out": [],
+    "wall_time": 120,
+    "capacities": {
+      "core": 28,
+      "ram": 32,
+      "disk": 20,
+      "gpu": 0
+    },
+    "data_home": "agent-1",
+    "round_nonce": "023590c5b336"
+  },
+  {
+    "id": "job-07",
+    "type": "ram_bound",
+    "data_in": [],
+    "data_out": [],
+    "wall_time": 90,
+    "capacities": {
+      "core": 2,
+      "ram": 200,
+      "disk": 50,
+      "gpu": 0
+    },
+    "data_home": "agent-2",
+    "round_nonce": "023590c5b336"
+  },
+  {
+    "id": "job-08",
+    "type": "gpu",
+    "data_in": [],
+    "data_out": [],
+    "wall_time": 90,
+    "capacities": {
+      "core": 8,
+      "ram": 32,
+      "disk": 100,
+      "gpu": 1
+    },
+    "data_home": "agent-3",
+    "round_nonce": "023590c5b336"
+  },
+  {
+    "id": "job-09",
+    "type": "dtn",
+    "data_in": [
+      {
+        "name": "dtn4",
+        "file": "/var/tmp/outgoing/file500M.txt"
+      }
+    ],
+    "data_out": [
+      {
+        "name": "dtn4",
+        "file": "/var/tmp/incoming/result.txt"
+      }
+    ],
+    "wall_time": 45,
+    "capacities": {
+      "core": 2,
+      "ram": 8,
+      "disk": 500,
+      "gpu": 0
+    },
+    "data_home": "agent-1",
+    "round_nonce": "023590c5b336"
+  },
+  {
+    "id": "job-10",
+    "type": "small",
+    "data_in": [],
+    "data_out": [],
+    "wall_time": 5,
+    "capacities": {
+      "core": 2,
+      "ram": 4,
+      "disk": 10,
+      "gpu": 0
+    },
+    "data_home": "agent-2",
+    "round_nonce": "023590c5b336"
+  },
+  {
+    "id": "job-11",
+    "type": "cpu_bound",
+    "data_in": [],
+    "data_out": [],
+    "wall_time": 20,
+    "capacities": {
+      "core": 28,
+      "ram": 32,
+      "disk": 20,
+      "gpu": 0
+    },
+    "data_home": "agent-3",
+    "round_nonce": "023590c5b336"
+  },
+  {
+    "id": "job-12",
+    "type": "ram_bound",
+    "data_in": [],
+    "data_out": [],
+    "wall_time": 5,
+    "capacities": {
+      "core": 2,
+      "ram": 384,
+      "disk": 50,
+      "gpu": 0
+    },
+    "data_home": "agent-1",
+    "round_nonce": "023590c5b336"
+  },
+  {
+    "id": "job-13",
+    "type": "gpu",
+    "data_in": [],
+    "data_out": [],
+    "wall_time": 120,
+    "capacities": {
+      "core": 8,
+      "ram": 32,
+      "disk": 100,
+      "gpu": 1
+    },
+    "data_home": "agent-2",
+    "round_nonce": "023590c5b336"
+  },
+  {
+    "id": "job-14",
+    "type": "dtn",
+    "data_in": [
+      {
+        "name": "dtn4",
+        "file": "/var/tmp/outgoing/file500M.txt"
+      }
+    ],
+    "data_out": [
+      {
+        "name": "dtn4",
+        "file": "/var/tmp/incoming/result.txt"
+      }
+    ],
+    "wall_time": 5,
+    "capacities": {
+      "core": 2,
+      "ram": 8,
+      "disk": 200,
+      "gpu": 0
+    },
+    "data_home": "agent-3",
+    "round_nonce": "023590c5b336"
+  },
+  {
+    "id": "job-15",
+    "type": "small",
+    "data_in": [],
+    "data_out": [],
+    "wall_time": 120,
+    "capacities": {
+      "core": 2,
+      "ram": 4,
+      "disk": 10,
+      "gpu": 0
+    },
+    "data_home": "agent-1",
+    "round_nonce": "023590c5b336"
+  }
+]

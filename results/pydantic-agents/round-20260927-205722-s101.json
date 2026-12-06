@@ -1,0 +1,434 @@
+{
+  "slice": "pydantic-agents",
+  "timestamp": "2026-09-27T20:57:22",
+  "model": "nemotron-nano-30b",
+  "endpoint": "https://ai.fabric-testbed.net/v1",
+  "seed": 101,
+  "round_seconds": 2.7,
+  "profiles": {
+    "agent-1": {
+      "agent_id": "agent-1",
+      "kind": "cpu-heavy",
+      "load": 0.25,
+      "capacities": {
+        "core": 32,
+        "ram": 64,
+        "disk": 500,
+        "gpu": 0
+      },
+      "dtns": []
+    },
+    "agent-2": {
+      "agent_id": "agent-2",
+      "kind": "memory-heavy",
+      "load": 0.1,
+      "capacities": {
+        "core": 8,
+        "ram": 512,
+        "disk": 1000,
+        "gpu": 0
+      },
+      "dtns": []
+    },
+    "agent-3": {
+      "agent_id": "agent-3",
+      "kind": "gpu",
+      "load": 0.4,
+      "capacities": {
+        "core": 16,
+        "ram": 128,
+        "disk": 500,
+        "gpu": 2
+      },
+      "dtns": []
+    }
+  },
+  "jobs": [
+    {
+      "id": "job-01",
+      "type": "cpu_bound",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 90,
+      "capacities": {
+        "core": 20,
+        "ram": 32,
+        "disk": 20,
+        "gpu": 0
+      }
+    },
+    {
+      "id": "job-02",
+      "type": "ram_bound",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 20,
+      "capacities": {
+        "core": 4,
+        "ram": 200,
+        "disk": 50,
+        "gpu": 0
+      }
+    },
+    {
+      "id": "job-03",
+      "type": "gpu",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 120,
+      "capacities": {
+        "core": 4,
+        "ram": 32,
+        "disk": 100,
+        "gpu": 1
+      }
+    },
+    {
+      "id": "job-04",
+      "type": "dtn",
+      "data_in": [
+        {
+          "name": "dtn4",
+          "file": "/var/tmp/outgoing/file500M.txt"
+        }
+      ],
+      "data_out": [
+        {
+          "name": "dtn4",
+          "file": "/var/tmp/incoming/result.txt"
+        }
+      ],
+      "wall_time": 20,
+      "capacities": {
+        "core": 2,
+        "ram": 8,
+        "disk": 500,
+        "gpu": 0
+      }
+    },
+    {
+      "id": "job-05",
+      "type": "small",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 120,
+      "capacities": {
+        "core": 1,
+        "ram": 4,
+        "disk": 10,
+        "gpu": 0
+      }
+    },
+    {
+      "id": "job-06",
+      "type": "cpu_bound",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 45,
+      "capacities": {
+        "core": 16,
+        "ram": 16,
+        "disk": 20,
+        "gpu": 0
+      }
+    },
+    {
+      "id": "job-07",
+      "type": "ram_bound",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 10,
+      "capacities": {
+        "core": 2,
+        "ram": 200,
+        "disk": 50,
+        "gpu": 0
+      }
+    },
+    {
+      "id": "job-08",
+      "type": "gpu",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 45,
+      "capacities": {
+        "core": 8,
+        "ram": 32,
+        "disk": 100,
+        "gpu": 1
+      }
+    }
+  ],
+  "agents": {
+    "agent-1": {
+      "agent_id": "agent-1",
+      "model": "nemotron-nano-30b",
+      "endpoint": "https://ai.fabric-testbed.net/v1",
+      "bids": [
+        {
+          "job_id": "job-01",
+          "agent_id": "agent-1",
+          "score": 42.1,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.118,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-02",
+          "agent_id": "agent-1",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 200 ram, agent has 64",
+          "reasoning_time": 0.052,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-03",
+          "agent_id": "agent-1",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 1 gpu, agent has 0",
+          "reasoning_time": 0.061,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-04",
+          "agent_id": "agent-1",
+          "score": 36.6,
+          "explanation": "fallback: job needs a DTN this agent lacks",
+          "reasoning_time": 0.06,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-05",
+          "agent_id": "agent-1",
+          "score": 74.6,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.061,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-06",
+          "agent_id": "agent-1",
+          "score": 63.1,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.061,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-07",
+          "agent_id": "agent-1",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 200 ram, agent has 64",
+          "reasoning_time": 0.06,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-08",
+          "agent_id": "agent-1",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 1 gpu, agent has 0",
+          "reasoning_time": 0.056,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        }
+      ],
+      "summary": {
+        "jobs": 8,
+        "llm": 0,
+        "fallback": 8,
+        "mean_reasoning_time": 0.066
+      }
+    },
+    "agent-2": {
+      "agent_id": "agent-2",
+      "model": "nemotron-nano-30b",
+      "endpoint": "https://ai.fabric-testbed.net/v1",
+      "bids": [
+        {
+          "job_id": "job-01",
+          "agent_id": "agent-2",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 20 core, agent has 8",
+          "reasoning_time": 0.134,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-02",
+          "agent_id": "agent-2",
+          "score": 64.4,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.063,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-03",
+          "agent_id": "agent-2",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 1 gpu, agent has 0",
+          "reasoning_time": 0.062,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-04",
+          "agent_id": "agent-2",
+          "score": 40.2,
+          "explanation": "fallback: job needs a DTN this agent lacks",
+          "reasoning_time": 0.065,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-05",
+          "agent_id": "agent-2",
+          "score": 79.9,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.065,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-06",
+          "agent_id": "agent-2",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 16 core, agent has 8",
+          "reasoning_time": 0.061,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-07",
+          "agent_id": "agent-2",
+          "score": 73.9,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.054,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-08",
+          "agent_id": "agent-2",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 1 gpu, agent has 0",
+          "reasoning_time": 0.055,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        }
+      ],
+      "summary": {
+        "jobs": 8,
+        "llm": 0,
+        "fallback": 8,
+        "mean_reasoning_time": 0.07
+      }
+    },
+    "agent-3": {
+      "agent_id": "agent-3",
+      "model": "nemotron-nano-30b",
+      "endpoint": "https://ai.fabric-testbed.net/v1",
+      "bids": [
+        {
+          "job_id": "job-01",
+          "agent_id": "agent-3",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 20 core, agent has 16",
+          "reasoning_time": 0.058,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-02",
+          "agent_id": "agent-3",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 200 ram, agent has 128",
+          "reasoning_time": 0.032,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-03",
+          "agent_id": "agent-3",
+          "score": 46.4,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.032,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-04",
+          "agent_id": "agent-3",
+          "score": 33.2,
+          "explanation": "fallback: job needs a DTN this agent lacks",
+          "reasoning_time": 0.031,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-05",
+          "agent_id": "agent-3",
+          "score": 67.1,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.032,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-06",
+          "agent_id": "agent-3",
+          "score": 44.7,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.032,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-07",
+          "agent_id": "agent-3",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 200 ram, agent has 128",
+          "reasoning_time": 0.031,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        },
+        {
+          "job_id": "job-08",
+          "agent_id": "agent-3",
+          "score": 48.4,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.031,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: nemotron-nano-30b, body: {'message': \"LiteLLM Virtual Key expected. Received=Xrd3****9HSV, expected to start with "
+        }
+      ],
+      "summary": {
+        "jobs": 8,
+        "llm": 0,
+        "fallback": 8,
+        "mean_reasoning_time": 0.035
+      }
+    }
+  },
+  "winners": {
+    "job-01": "agent-1",
+    "job-02": "agent-2",
+    "job-03": "agent-3",
+    "job-04": "agent-2",
+    "job-05": "agent-2",
+    "job-06": "agent-1",
+    "job-07": "agent-2",
+    "job-08": "agent-3"
+  },
+  "totals": {
+    "llm": 0,
+    "fallback": 24,
+    "mean_reasoning_time": 0.057
+  }
+}

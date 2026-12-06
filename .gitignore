@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+main.zip
+*.zip
+.ipynb_checkpoints/
+fabric_config/

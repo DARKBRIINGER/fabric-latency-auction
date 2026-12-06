@@ -1,0 +1,822 @@
+{
+  "slice": "pydantic-agents-2",
+  "timestamp": "2026-12-03T21:15:52",
+  "model": "gpt-4o-mini",
+  "endpoint": "https://api.openai.com/v1",
+  "seed": 42,
+  "round_seconds": 56.1,
+  "profiles": {
+    "agent-1": {
+      "agent_id": "agent-1",
+      "kind": "cpu-heavy",
+      "load": 0.25,
+      "capacities": {
+        "core": 32,
+        "ram": 64,
+        "disk": 500,
+        "gpu": 0
+      },
+      "dtns": []
+    },
+    "agent-2": {
+      "agent_id": "agent-2",
+      "kind": "memory-heavy",
+      "load": 0.1,
+      "capacities": {
+        "core": 8,
+        "ram": 512,
+        "disk": 1000,
+        "gpu": 0
+      },
+      "dtns": []
+    },
+    "agent-3": {
+      "agent_id": "agent-3",
+      "kind": "gpu",
+      "load": 0.4,
+      "capacities": {
+        "core": 16,
+        "ram": 128,
+        "disk": 500,
+        "gpu": 2
+      },
+      "dtns": []
+    }
+  },
+  "jobs": [
+    {
+      "id": "job-01",
+      "type": "cpu_bound",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 10,
+      "capacities": {
+        "core": 20,
+        "ram": 16,
+        "disk": 20,
+        "gpu": 0
+      },
+      "data_home": "agent-2",
+      "round_nonce": "dbff87cfde53"
+    },
+    {
+      "id": "job-02",
+      "type": "ram_bound",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 90,
+      "capacities": {
+        "core": 4,
+        "ram": 384,
+        "disk": 50,
+        "gpu": 0
+      },
+      "data_home": "agent-3",
+      "round_nonce": "dbff87cfde53"
+    },
+    {
+      "id": "job-03",
+      "type": "gpu",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 90,
+      "capacities": {
+        "core": 4,
+        "ram": 32,
+        "disk": 100,
+        "gpu": 1
+      },
+      "data_home": "agent-1",
+      "round_nonce": "dbff87cfde53"
+    },
+    {
+      "id": "job-04",
+      "type": "dtn",
+      "data_in": [
+        {
+          "name": "dtn4",
+          "file": "/var/tmp/outgoing/file500M.txt"
+        }
+      ],
+      "data_out": [
+        {
+          "name": "dtn4",
+          "file": "/var/tmp/incoming/result.txt"
+        }
+      ],
+      "wall_time": 45,
+      "capacities": {
+        "core": 2,
+        "ram": 8,
+        "disk": 500,
+        "gpu": 0
+      },
+      "data_home": "agent-2",
+      "round_nonce": "dbff87cfde53"
+    },
+    {
+      "id": "job-05",
+      "type": "small",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 90,
+      "capacities": {
+        "core": 1,
+        "ram": 2,
+        "disk": 10,
+        "gpu": 0
+      },
+      "data_home": "agent-3",
+      "round_nonce": "dbff87cfde53"
+    },
+    {
+      "id": "job-06",
+      "type": "cpu_bound",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 120,
+      "capacities": {
+        "core": 28,
+        "ram": 32,
+        "disk": 20,
+        "gpu": 0
+      },
+      "data_home": "agent-1",
+      "round_nonce": "dbff87cfde53"
+    },
+    {
+      "id": "job-07",
+      "type": "ram_bound",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 90,
+      "capacities": {
+        "core": 4,
+        "ram": 256,
+        "disk": 50,
+        "gpu": 0
+      },
+      "data_home": "agent-2",
+      "round_nonce": "dbff87cfde53"
+    },
+    {
+      "id": "job-08",
+      "type": "gpu",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 120,
+      "capacities": {
+        "core": 4,
+        "ram": 32,
+        "disk": 100,
+        "gpu": 1
+      },
+      "data_home": "agent-3",
+      "round_nonce": "dbff87cfde53"
+    },
+    {
+      "id": "job-09",
+      "type": "dtn",
+      "data_in": [
+        {
+          "name": "dtn4",
+          "file": "/var/tmp/outgoing/file500M.txt"
+        }
+      ],
+      "data_out": [
+        {
+          "name": "dtn4",
+          "file": "/var/tmp/incoming/result.txt"
+        }
+      ],
+      "wall_time": 120,
+      "capacities": {
+        "core": 2,
+        "ram": 8,
+        "disk": 200,
+        "gpu": 0
+      },
+      "data_home": "agent-1",
+      "round_nonce": "dbff87cfde53"
+    },
+    {
+      "id": "job-10",
+      "type": "small",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 90,
+      "capacities": {
+        "core": 2,
+        "ram": 2,
+        "disk": 10,
+        "gpu": 0
+      },
+      "data_home": "agent-2",
+      "round_nonce": "dbff87cfde53"
+    },
+    {
+      "id": "job-11",
+      "type": "cpu_bound",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 120,
+      "capacities": {
+        "core": 16,
+        "ram": 8,
+        "disk": 20,
+        "gpu": 0
+      },
+      "data_home": "agent-3",
+      "round_nonce": "dbff87cfde53"
+    },
+    {
+      "id": "job-12",
+      "type": "ram_bound",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 90,
+      "capacities": {
+        "core": 2,
+        "ram": 256,
+        "disk": 50,
+        "gpu": 0
+      },
+      "data_home": "agent-1",
+      "round_nonce": "dbff87cfde53"
+    },
+    {
+      "id": "job-13",
+      "type": "gpu",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 5,
+      "capacities": {
+        "core": 8,
+        "ram": 64,
+        "disk": 100,
+        "gpu": 1
+      },
+      "data_home": "agent-2",
+      "round_nonce": "dbff87cfde53"
+    },
+    {
+      "id": "job-14",
+      "type": "dtn",
+      "data_in": [
+        {
+          "name": "dtn4",
+          "file": "/var/tmp/outgoing/file500M.txt"
+        }
+      ],
+      "data_out": [
+        {
+          "name": "dtn4",
+          "file": "/var/tmp/incoming/result.txt"
+        }
+      ],
+      "wall_time": 90,
+      "capacities": {
+        "core": 2,
+        "ram": 8,
+        "disk": 500,
+        "gpu": 0
+      },
+      "data_home": "agent-3",
+      "round_nonce": "dbff87cfde53"
+    },
+    {
+      "id": "job-15",
+      "type": "small",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 120,
+      "capacities": {
+        "core": 2,
+        "ram": 4,
+        "disk": 10,
+        "gpu": 0
+      },
+      "data_home": "agent-1",
+      "round_nonce": "dbff87cfde53"
+    }
+  ],
+  "agents": {
+    "agent-1": {
+      "agent_id": "agent-1",
+      "model": "gpt-4o-mini",
+      "endpoint": "https://api.openai.com/v1",
+      "latency_aware": true,
+      "bids": [
+        {
+          "job_id": "job-01",
+          "agent_id": "agent-1",
+          "score": 50.0,
+          "explanation": "The job fits well due to sufficient resources and low current load, but it does not utilize the full capacity  [rtt 158ms -40]",
+          "reasoning_time": 1.098,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 157.568
+        },
+        {
+          "job_id": "job-02",
+          "agent_id": "agent-1",
+          "score": 0.0,
+          "explanation": "The job requires more RAM than the agent has available. [rtt 40ms -20]",
+          "reasoning_time": 0.818,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 39.635
+        },
+        {
+          "job_id": "job-03",
+          "agent_id": "agent-1",
+          "score": 0.0,
+          "explanation": "The job requires a GPU, but the agent has none available. [rtt 0ms -0]",
+          "reasoning_time": 1.052,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 0.031
+        },
+        {
+          "job_id": "job-04",
+          "agent_id": "agent-1",
+          "score": 45.0,
+          "explanation": "The job fits well due to sufficient resources and low current load, but lacks data locality as the agent has n [rtt 158ms -40]",
+          "reasoning_time": 1.145,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 157.55
+        },
+        {
+          "job_id": "job-05",
+          "agent_id": "agent-1",
+          "score": 70.2,
+          "explanation": "The job fits well within the agent's resources, leaving ample headroom, and the agent is not heavily loaded. [rtt 40ms -20]",
+          "reasoning_time": 1.219,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 39.626
+        },
+        {
+          "job_id": "job-06",
+          "agent_id": "agent-1",
+          "score": 85.0,
+          "explanation": "The job fits well within the agent's resource capacities, but it fills the agent's CPU usage relatively high,  [rtt 0ms -0]",
+          "reasoning_time": 1.22,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 0.014
+        },
+        {
+          "job_id": "job-07",
+          "agent_id": "agent-1",
+          "score": 0.0,
+          "explanation": "The job requires more RAM than the agent has available. [rtt 158ms -40]",
+          "reasoning_time": 1.029,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 157.549
+        },
+        {
+          "job_id": "job-08",
+          "agent_id": "agent-1",
+          "score": 0.0,
+          "explanation": "The job requires a GPU, but the agent has none available. [rtt 40ms -20]",
+          "reasoning_time": 1.026,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 39.599
+        },
+        {
+          "job_id": "job-09",
+          "agent_id": "agent-1",
+          "score": 85.0,
+          "explanation": "The job fits well due to sufficient resources and low current load, but lacks data locality as the agent has n [rtt 0ms -0]",
+          "reasoning_time": 1.168,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 0.01
+        },
+        {
+          "job_id": "job-10",
+          "agent_id": "agent-1",
+          "score": 55.0,
+          "explanation": "The job fits well within the agent's resources and has low load, but it could leave more headroom. [rtt 158ms -40]",
+          "reasoning_time": 0.943,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 157.537
+        },
+        {
+          "job_id": "job-11",
+          "agent_id": "agent-1",
+          "score": 65.2,
+          "explanation": "The job fits well within the agent's resource capacities and current load, but it could leave more headroom. [rtt 40ms -20]",
+          "reasoning_time": 1.2,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 39.617
+        },
+        {
+          "job_id": "job-12",
+          "agent_id": "agent-1",
+          "score": 0.0,
+          "explanation": "The job requires more RAM than the agent has available. [rtt 0ms -0]",
+          "reasoning_time": 0.96,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 0.021
+        },
+        {
+          "job_id": "job-13",
+          "agent_id": "agent-1",
+          "score": 0.0,
+          "explanation": "The job requires a GPU, but the agent has none available. [rtt 158ms -40]",
+          "reasoning_time": 1.315,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 157.545
+        },
+        {
+          "job_id": "job-14",
+          "agent_id": "agent-1",
+          "score": 65.2,
+          "explanation": "The job fits well due to sufficient resources and low current load, but lacks data locality as the agent has n [rtt 40ms -20]",
+          "reasoning_time": 1.142,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 39.652
+        },
+        {
+          "job_id": "job-15",
+          "agent_id": "agent-1",
+          "score": 90.0,
+          "explanation": "The job fits well within the agent's resources, but it fills a significant portion of the agent's capacity. [rtt 0ms -0]",
+          "reasoning_time": 1.363,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 0.02
+        }
+      ],
+      "summary": {
+        "jobs": 15,
+        "llm": 15,
+        "fallback": 0,
+        "mean_reasoning_time": 1.113,
+        "mean_rtt_ms": 65.7
+      }
+    },
+    "agent-2": {
+      "agent_id": "agent-2",
+      "model": "gpt-4o-mini",
+      "endpoint": "https://api.openai.com/v1",
+      "latency_aware": true,
+      "bids": [
+        {
+          "job_id": "job-01",
+          "agent_id": "agent-2",
+          "score": 0.0,
+          "explanation": "The job requires more cores than the agent has available. [rtt 0ms -0]",
+          "reasoning_time": 1.278,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 0.021
+        },
+        {
+          "job_id": "job-02",
+          "agent_id": "agent-2",
+          "score": 45.0,
+          "explanation": "The job fits well due to sufficient resources and low current load, but it could leave more headroom. [rtt 166ms -40]",
+          "reasoning_time": 1.554,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 166.292
+        },
+        {
+          "job_id": "job-03",
+          "agent_id": "agent-2",
+          "score": 0.0,
+          "explanation": "The job requires a GPU which the agent does not have, making it a poor fit. [rtt 158ms -40]",
+          "reasoning_time": 2.171,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 157.555
+        },
+        {
+          "job_id": "job-04",
+          "agent_id": "agent-2",
+          "score": 85.0,
+          "explanation": "The job fits well due to sufficient resources and low current load, but lacks data locality as the agent has n [rtt 0ms -0]",
+          "reasoning_time": 1.455,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 0.017
+        },
+        {
+          "job_id": "job-05",
+          "agent_id": "agent-2",
+          "score": 55.0,
+          "explanation": "The job fits well within the agent's resources and has a low load, but it could leave more headroom. [rtt 166ms -40]",
+          "reasoning_time": 1.108,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 166.327
+        },
+        {
+          "job_id": "job-06",
+          "agent_id": "agent-2",
+          "score": 0.0,
+          "explanation": "The job requires more CPU cores than the agent has available. [rtt 158ms -40]",
+          "reasoning_time": 1.054,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 157.567
+        },
+        {
+          "job_id": "job-07",
+          "agent_id": "agent-2",
+          "score": 85.0,
+          "explanation": "The job fits well within the agent's resources, but it fills a significant portion of the available RAM. [rtt 0ms -0]",
+          "reasoning_time": 1.827,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 0.015
+        },
+        {
+          "job_id": "job-08",
+          "agent_id": "agent-2",
+          "score": 0.0,
+          "explanation": "The agent does not have any GPUs available, which makes it unsuitable for the GPU job. [rtt 166ms -40]",
+          "reasoning_time": 1.217,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 166.289
+        },
+        {
+          "job_id": "job-09",
+          "agent_id": "agent-2",
+          "score": 30.0,
+          "explanation": "The job requires data transfer to and from a DTN, but the agent does not have access to any DTNs, which limits [rtt 158ms -40]",
+          "reasoning_time": 1.296,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 157.553
+        },
+        {
+          "job_id": "job-10",
+          "agent_id": "agent-2",
+          "score": 95.0,
+          "explanation": "The job fits well within the agent's resources, leaving ample headroom, and the agent is not heavily loaded. [rtt 0ms -0]",
+          "reasoning_time": 1.092,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 0.016
+        },
+        {
+          "job_id": "job-11",
+          "agent_id": "agent-2",
+          "score": 0.0,
+          "explanation": "The job requires more CPU cores than the agent has available. [rtt 166ms -40]",
+          "reasoning_time": 1.014,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 166.327
+        },
+        {
+          "job_id": "job-12",
+          "agent_id": "agent-2",
+          "score": 45.0,
+          "explanation": "The job fits well due to sufficient resources and low current load, but it could leave more headroom. [rtt 158ms -40]",
+          "reasoning_time": 1.211,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 157.543
+        },
+        {
+          "job_id": "job-13",
+          "agent_id": "agent-2",
+          "score": 0.0,
+          "explanation": "The job requires a GPU, but the agent has none available. [rtt 0ms -0]",
+          "reasoning_time": 1.235,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 0.012
+        },
+        {
+          "job_id": "job-14",
+          "agent_id": "agent-2",
+          "score": 35.0,
+          "explanation": "The job fits well in terms of resource availability, but the agent lacks the required data transfer node (DTN) [rtt 166ms -40]",
+          "reasoning_time": 1.473,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 166.279
+        },
+        {
+          "job_id": "job-15",
+          "agent_id": "agent-2",
+          "score": 55.0,
+          "explanation": "The job fits well due to ample resource availability and low current load, despite no data locality concerns. [rtt 158ms -40]",
+          "reasoning_time": 1.263,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 157.598
+        }
+      ],
+      "summary": {
+        "jobs": 15,
+        "llm": 15,
+        "fallback": 0,
+        "mean_reasoning_time": 1.35,
+        "mean_rtt_ms": 108.0
+      }
+    },
+    "agent-3": {
+      "agent_id": "agent-3",
+      "model": "gpt-4o-mini",
+      "endpoint": "https://api.openai.com/v1",
+      "latency_aware": true,
+      "bids": [
+        {
+          "job_id": "job-01",
+          "agent_id": "agent-3",
+          "score": 0.0,
+          "explanation": "The job requires more CPU cores than the agent has available. [rtt 166ms -40]",
+          "reasoning_time": 1.125,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 166.327
+        },
+        {
+          "job_id": "job-02",
+          "agent_id": "agent-3",
+          "score": 20.0,
+          "explanation": "The job is RAM-bound and requires more RAM than the agent has available. [rtt 0ms -0]",
+          "reasoning_time": 1.258,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 0.034
+        },
+        {
+          "job_id": "job-03",
+          "agent_id": "agent-3",
+          "score": 65.2,
+          "explanation": "The job fits well within the agent's resources, but it is better to leave some headroom. [rtt 40ms -20]",
+          "reasoning_time": 1.344,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 39.638
+        },
+        {
+          "job_id": "job-04",
+          "agent_id": "agent-3",
+          "score": 20.0,
+          "explanation": "The job requires data transfer from a DTN, but the agent does not have access to any DTNs, which limits its fi [rtt 166ms -40]",
+          "reasoning_time": 1.433,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 166.27
+        },
+        {
+          "job_id": "job-05",
+          "agent_id": "agent-3",
+          "score": 90.0,
+          "explanation": "The job fits well within the agent's resource capacities and has low current load, but it does not utilize the [rtt 0ms -0]",
+          "reasoning_time": 1.372,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 0.028
+        },
+        {
+          "job_id": "job-06",
+          "agent_id": "agent-3",
+          "score": 0.0,
+          "explanation": "The job requires more CPU cores than the agent has available. [rtt 40ms -20]",
+          "reasoning_time": 0.922,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 39.622
+        },
+        {
+          "job_id": "job-07",
+          "agent_id": "agent-3",
+          "score": 0.0,
+          "explanation": "The job requires more RAM than the agent has available. [rtt 166ms -40]",
+          "reasoning_time": 0.975,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 166.36
+        },
+        {
+          "job_id": "job-08",
+          "agent_id": "agent-3",
+          "score": 85.0,
+          "explanation": "The job fits well within the agent's resources, but it fills a significant portion of the GPU capacity, leavin [rtt 0ms -0]",
+          "reasoning_time": 2.642,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 0.028
+        },
+        {
+          "job_id": "job-09",
+          "agent_id": "agent-3",
+          "score": 20.2,
+          "explanation": "The job requires data transfer to and from a DTN, but the agent does not have access to any DTNs, making it a  [rtt 40ms -20]",
+          "reasoning_time": 1.211,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 39.597
+        },
+        {
+          "job_id": "job-10",
+          "agent_id": "agent-3",
+          "score": 45.0,
+          "explanation": "The job fits well within the agent's resource capacities and current load, but the agent's GPU capability is u [rtt 166ms -40]",
+          "reasoning_time": 1.221,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 166.289
+        },
+        {
+          "job_id": "job-11",
+          "agent_id": "agent-3",
+          "score": 0.0,
+          "explanation": "The job requires CPU resources, but the agent is a GPU type and cannot execute CPU-bound jobs. [rtt 0ms -0]",
+          "reasoning_time": 1.194,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 0.034
+        },
+        {
+          "job_id": "job-12",
+          "agent_id": "agent-3",
+          "score": 0.2,
+          "explanation": "The job requires more RAM than the agent has available. [rtt 40ms -20]",
+          "reasoning_time": 1.224,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 39.603
+        },
+        {
+          "job_id": "job-13",
+          "agent_id": "agent-3",
+          "score": 45.0,
+          "explanation": "The job fits well within the agent's resources, but it leaves less headroom than ideal. [rtt 166ms -40]",
+          "reasoning_time": 1.015,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 166.29
+        },
+        {
+          "job_id": "job-14",
+          "agent_id": "agent-3",
+          "score": 60.0,
+          "explanation": "The job requires data transfer to and from a DTN, but the agent does not have access to any DTNs, which limits [rtt 0ms -0]",
+          "reasoning_time": 1.689,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 0.031
+        },
+        {
+          "job_id": "job-15",
+          "agent_id": "agent-3",
+          "score": 65.2,
+          "explanation": "The job fits well within the agent's resource capacities, but the agent is a GPU type while the job does not r [rtt 40ms -20]",
+          "reasoning_time": 1.088,
+          "source": "llm",
+          "error": "",
+          "rtt_ms": 39.627
+        }
+      ],
+      "summary": {
+        "jobs": 15,
+        "llm": 15,
+        "fallback": 0,
+        "mean_reasoning_time": 1.314,
+        "mean_rtt_ms": 68.7
+      }
+    }
+  },
+  "winners": {
+    "job-01": "agent-1",
+    "job-02": "agent-2",
+    "job-03": "agent-3",
+    "job-04": "agent-2",
+    "job-05": "agent-3",
+    "job-06": "agent-1",
+    "job-07": "agent-2",
+    "job-08": "agent-3",
+    "job-09": "agent-1",
+    "job-10": "agent-2",
+    "job-11": "agent-1",
+    "job-12": "agent-2",
+    "job-13": "agent-3",
+    "job-14": "agent-1",
+    "job-15": "agent-1"
+  },
+  "totals": {
+    "llm": 45,
+    "fallback": 0,
+    "mean_reasoning_time": 1.259
+  }
+}

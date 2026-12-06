@@ -1,0 +1,170 @@
+[
+  {
+    "cond": "blind",
+    "seed": 1,
+    "rtt": 11.7,
+    "cross": 0.733,
+    "win_score": 88.0
+  },
+  {
+    "cond": "blind",
+    "seed": 2,
+    "rtt": 11.7,
+    "cross": 0.667,
+    "win_score": 87.7
+  },
+  {
+    "cond": "blind",
+    "seed": 3,
+    "rtt": 11.7,
+    "cross": 0.733,
+    "win_score": 87.0
+  },
+  {
+    "cond": "blind",
+    "seed": 4,
+    "rtt": 11.7,
+    "cross": 0.667,
+    "win_score": 88.0
+  },
+  {
+    "cond": "blind",
+    "seed": 5,
+    "rtt": 11.7,
+    "cross": 0.667,
+    "win_score": 87.0
+  },
+  {
+    "cond": "blind",
+    "seed": 6,
+    "rtt": 11.7,
+    "cross": 0.733,
+    "win_score": 86.7
+  },
+  {
+    "cond": "k=0.25",
+    "seed": 1,
+    "rtt": 9.7,
+    "cross": 0.667,
+    "win_score": 84.9
+  },
+  {
+    "cond": "k=0.25",
+    "seed": 2,
+    "rtt": 9.7,
+    "cross": 0.667,
+    "win_score": 84.9
+  },
+  {
+    "cond": "k=0.25",
+    "seed": 3,
+    "rtt": 9.7,
+    "cross": 0.667,
+    "win_score": 83.9
+  },
+  {
+    "cond": "k=0.25",
+    "seed": 4,
+    "rtt": 11.7,
+    "cross": 0.733,
+    "win_score": 85.1
+  },
+  {
+    "cond": "k=0.25",
+    "seed": 5,
+    "rtt": 11.7,
+    "cross": 0.667,
+    "win_score": 84.1
+  },
+  {
+    "cond": "k=0.25",
+    "seed": 6,
+    "rtt": 9.7,
+    "cross": 0.667,
+    "win_score": 84.2
+  },
+  {
+    "cond": "k=0.5",
+    "seed": 1,
+    "rtt": 9.7,
+    "cross": 0.667,
+    "win_score": 82.1
+  },
+  {
+    "cond": "k=0.5",
+    "seed": 2,
+    "rtt": 9.7,
+    "cross": 0.667,
+    "win_score": 82.5
+  },
+  {
+    "cond": "k=0.5",
+    "seed": 3,
+    "rtt": 7.8,
+    "cross": 0.533,
+    "win_score": 81.8
+  },
+  {
+    "cond": "k=0.5",
+    "seed": 4,
+    "rtt": 9.7,
+    "cross": 0.6,
+    "win_score": 81.8
+  },
+  {
+    "cond": "k=0.5",
+    "seed": 5,
+    "rtt": 9.7,
+    "cross": 0.667,
+    "win_score": 80.2
+  },
+  {
+    "cond": "k=0.5",
+    "seed": 6,
+    "rtt": 7.8,
+    "cross": 0.533,
+    "win_score": 81.1
+  },
+  {
+    "cond": "k=1.0",
+    "seed": 1,
+    "rtt": 9.7,
+    "cross": 0.6,
+    "win_score": 77.3
+  },
+  {
+    "cond": "k=1.0",
+    "seed": 2,
+    "rtt": 9.7,
+    "cross": 0.6,
+    "win_score": 77.6
+  },
+  {
+    "cond": "k=1.0",
+    "seed": 3,
+    "rtt": 7.8,
+    "cross": 0.533,
+    "win_score": 77.9
+  },
+  {
+    "cond": "k=1.0",
+    "seed": 4,
+    "rtt": 7.8,
+    "cross": 0.467,
+    "win_score": 77.6
+  },
+  {
+    "cond": "k=1.0",
+    "seed": 5,
+    "rtt": 7.8,
+    "cross": 0.533,
+    "win_score": 76.2
+  },
+  {
+    "cond": "k=1.0",
+    "seed": 6,
+    "rtt": 7.8,
+    "cross": 0.533,
+    "win_score": 77.9
+  }
+]

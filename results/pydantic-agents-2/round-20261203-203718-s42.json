@@ -1,0 +1,822 @@
+{
+  "slice": "pydantic-agents-2",
+  "timestamp": "2026-12-03T20:37:18",
+  "model": "gpt-oss-20b",
+  "endpoint": "https://ai.fabric-testbed.net/v1",
+  "seed": 42,
+  "round_seconds": 22.9,
+  "profiles": {
+    "agent-1": {
+      "agent_id": "agent-1",
+      "kind": "cpu-heavy",
+      "load": 0.25,
+      "capacities": {
+        "core": 32,
+        "ram": 64,
+        "disk": 500,
+        "gpu": 0
+      },
+      "dtns": []
+    },
+    "agent-2": {
+      "agent_id": "agent-2",
+      "kind": "memory-heavy",
+      "load": 0.1,
+      "capacities": {
+        "core": 8,
+        "ram": 512,
+        "disk": 1000,
+        "gpu": 0
+      },
+      "dtns": []
+    },
+    "agent-3": {
+      "agent_id": "agent-3",
+      "kind": "gpu",
+      "load": 0.4,
+      "capacities": {
+        "core": 16,
+        "ram": 128,
+        "disk": 500,
+        "gpu": 2
+      },
+      "dtns": []
+    }
+  },
+  "jobs": [
+    {
+      "id": "job-01",
+      "type": "cpu_bound",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 10,
+      "capacities": {
+        "core": 20,
+        "ram": 16,
+        "disk": 20,
+        "gpu": 0
+      },
+      "data_home": "agent-2",
+      "round_nonce": "1aca6a6c7f6d"
+    },
+    {
+      "id": "job-02",
+      "type": "ram_bound",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 90,
+      "capacities": {
+        "core": 4,
+        "ram": 384,
+        "disk": 50,
+        "gpu": 0
+      },
+      "data_home": "agent-3",
+      "round_nonce": "1aca6a6c7f6d"
+    },
+    {
+      "id": "job-03",
+      "type": "gpu",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 90,
+      "capacities": {
+        "core": 4,
+        "ram": 32,
+        "disk": 100,
+        "gpu": 1
+      },
+      "data_home": "agent-1",
+      "round_nonce": "1aca6a6c7f6d"
+    },
+    {
+      "id": "job-04",
+      "type": "dtn",
+      "data_in": [
+        {
+          "name": "dtn4",
+          "file": "/var/tmp/outgoing/file500M.txt"
+        }
+      ],
+      "data_out": [
+        {
+          "name": "dtn4",
+          "file": "/var/tmp/incoming/result.txt"
+        }
+      ],
+      "wall_time": 45,
+      "capacities": {
+        "core": 2,
+        "ram": 8,
+        "disk": 500,
+        "gpu": 0
+      },
+      "data_home": "agent-2",
+      "round_nonce": "1aca6a6c7f6d"
+    },
+    {
+      "id": "job-05",
+      "type": "small",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 90,
+      "capacities": {
+        "core": 1,
+        "ram": 2,
+        "disk": 10,
+        "gpu": 0
+      },
+      "data_home": "agent-3",
+      "round_nonce": "1aca6a6c7f6d"
+    },
+    {
+      "id": "job-06",
+      "type": "cpu_bound",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 120,
+      "capacities": {
+        "core": 28,
+        "ram": 32,
+        "disk": 20,
+        "gpu": 0
+      },
+      "data_home": "agent-1",
+      "round_nonce": "1aca6a6c7f6d"
+    },
+    {
+      "id": "job-07",
+      "type": "ram_bound",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 90,
+      "capacities": {
+        "core": 4,
+        "ram": 256,
+        "disk": 50,
+        "gpu": 0
+      },
+      "data_home": "agent-2",
+      "round_nonce": "1aca6a6c7f6d"
+    },
+    {
+      "id": "job-08",
+      "type": "gpu",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 120,
+      "capacities": {
+        "core": 4,
+        "ram": 32,
+        "disk": 100,
+        "gpu": 1
+      },
+      "data_home": "agent-3",
+      "round_nonce": "1aca6a6c7f6d"
+    },
+    {
+      "id": "job-09",
+      "type": "dtn",
+      "data_in": [
+        {
+          "name": "dtn4",
+          "file": "/var/tmp/outgoing/file500M.txt"
+        }
+      ],
+      "data_out": [
+        {
+          "name": "dtn4",
+          "file": "/var/tmp/incoming/result.txt"
+        }
+      ],
+      "wall_time": 120,
+      "capacities": {
+        "core": 2,
+        "ram": 8,
+        "disk": 200,
+        "gpu": 0
+      },
+      "data_home": "agent-1",
+      "round_nonce": "1aca6a6c7f6d"
+    },
+    {
+      "id": "job-10",
+      "type": "small",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 90,
+      "capacities": {
+        "core": 2,
+        "ram": 2,
+        "disk": 10,
+        "gpu": 0
+      },
+      "data_home": "agent-2",
+      "round_nonce": "1aca6a6c7f6d"
+    },
+    {
+      "id": "job-11",
+      "type": "cpu_bound",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 120,
+      "capacities": {
+        "core": 16,
+        "ram": 8,
+        "disk": 20,
+        "gpu": 0
+      },
+      "data_home": "agent-3",
+      "round_nonce": "1aca6a6c7f6d"
+    },
+    {
+      "id": "job-12",
+      "type": "ram_bound",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 90,
+      "capacities": {
+        "core": 2,
+        "ram": 256,
+        "disk": 50,
+        "gpu": 0
+      },
+      "data_home": "agent-1",
+      "round_nonce": "1aca6a6c7f6d"
+    },
+    {
+      "id": "job-13",
+      "type": "gpu",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 5,
+      "capacities": {
+        "core": 8,
+        "ram": 64,
+        "disk": 100,
+        "gpu": 1
+      },
+      "data_home": "agent-2",
+      "round_nonce": "1aca6a6c7f6d"
+    },
+    {
+      "id": "job-14",
+      "type": "dtn",
+      "data_in": [
+        {
+          "name": "dtn4",
+          "file": "/var/tmp/outgoing/file500M.txt"
+        }
+      ],
+      "data_out": [
+        {
+          "name": "dtn4",
+          "file": "/var/tmp/incoming/result.txt"
+        }
+      ],
+      "wall_time": 90,
+      "capacities": {
+        "core": 2,
+        "ram": 8,
+        "disk": 500,
+        "gpu": 0
+      },
+      "data_home": "agent-3",
+      "round_nonce": "1aca6a6c7f6d"
+    },
+    {
+      "id": "job-15",
+      "type": "small",
+      "data_in": [],
+      "data_out": [],
+      "wall_time": 120,
+      "capacities": {
+        "core": 2,
+        "ram": 4,
+        "disk": 10,
+        "gpu": 0
+      },
+      "data_home": "agent-1",
+      "round_nonce": "1aca6a6c7f6d"
+    }
+  ],
+  "agents": {
+    "agent-1": {
+      "agent_id": "agent-1",
+      "model": "gpt-oss-20b",
+      "endpoint": "https://ai.fabric-testbed.net/v1",
+      "latency_aware": true,
+      "bids": [
+        {
+          "job_id": "job-01",
+          "agent_id": "agent-1",
+          "score": 58.7,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.116,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-02",
+          "agent_id": "agent-1",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 384 ram, agent has 64 [rtt 28ms -14]",
+          "reasoning_time": 0.046,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 27.553
+        },
+        {
+          "job_id": "job-03",
+          "agent_id": "agent-1",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 1 gpu, agent has 0 [rtt 0ms -0]",
+          "reasoning_time": 0.048,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 0.014
+        },
+        {
+          "job_id": "job-04",
+          "agent_id": "agent-1",
+          "score": 36.6,
+          "explanation": "fallback: job needs a DTN this agent lacks",
+          "reasoning_time": 0.051,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-05",
+          "agent_id": "agent-1",
+          "score": 61.7,
+          "explanation": "fallback: analytic headroom [rtt 27ms -14]",
+          "reasoning_time": 0.047,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 27.485
+        },
+        {
+          "job_id": "job-06",
+          "agent_id": "agent-1",
+          "score": 33.4,
+          "explanation": "fallback: analytic headroom [rtt 0ms -0]",
+          "reasoning_time": 0.048,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 0.024
+        },
+        {
+          "job_id": "job-07",
+          "agent_id": "agent-1",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 256 ram, agent has 64",
+          "reasoning_time": 0.046,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-08",
+          "agent_id": "agent-1",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 1 gpu, agent has 0 [rtt 27ms -14]",
+          "reasoning_time": 0.052,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 27.482
+        },
+        {
+          "job_id": "job-09",
+          "agent_id": "agent-1",
+          "score": 29.3,
+          "explanation": "fallback: job needs a DTN this agent lacks [rtt 0ms -0]",
+          "reasoning_time": 0.048,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 0.015
+        },
+        {
+          "job_id": "job-10",
+          "agent_id": "agent-1",
+          "score": 74.3,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.052,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-11",
+          "agent_id": "agent-1",
+          "score": 42.7,
+          "explanation": "fallback: analytic headroom [rtt 27ms -14]",
+          "reasoning_time": 0.048,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 27.495
+        },
+        {
+          "job_id": "job-12",
+          "agent_id": "agent-1",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 256 ram, agent has 64 [rtt 0ms -0]",
+          "reasoning_time": 0.047,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 0.019
+        },
+        {
+          "job_id": "job-13",
+          "agent_id": "agent-1",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 1 gpu, agent has 0",
+          "reasoning_time": 0.048,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-14",
+          "agent_id": "agent-1",
+          "score": 12.9,
+          "explanation": "fallback: job needs a DTN this agent lacks [rtt 27ms -14]",
+          "reasoning_time": 0.053,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 27.435
+        },
+        {
+          "job_id": "job-15",
+          "agent_id": "agent-1",
+          "score": 73.5,
+          "explanation": "fallback: analytic headroom [rtt 0ms -0]",
+          "reasoning_time": 0.051,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 0.012
+        }
+      ],
+      "summary": {
+        "jobs": 15,
+        "llm": 0,
+        "fallback": 15,
+        "mean_reasoning_time": 0.053,
+        "mean_rtt_ms": 13.8
+      }
+    },
+    "agent-2": {
+      "agent_id": "agent-2",
+      "model": "gpt-oss-20b",
+      "endpoint": "https://ai.fabric-testbed.net/v1",
+      "latency_aware": true,
+      "bids": [
+        {
+          "job_id": "job-01",
+          "agent_id": "agent-2",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 20 core, agent has 8 [rtt 0ms -0]",
+          "reasoning_time": 0.74,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 0.339
+        },
+        {
+          "job_id": "job-02",
+          "agent_id": "agent-2",
+          "score": 44.2,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.201,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-03",
+          "agent_id": "agent-2",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 1 gpu, agent has 0",
+          "reasoning_time": 0.202,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-04",
+          "agent_id": "agent-2",
+          "score": 40.1,
+          "explanation": "fallback: job needs a DTN this agent lacks [rtt 0ms -0]",
+          "reasoning_time": 0.198,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 0.284
+        },
+        {
+          "job_id": "job-05",
+          "agent_id": "agent-2",
+          "score": 80.0,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.197,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-06",
+          "agent_id": "agent-2",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 28 core, agent has 8",
+          "reasoning_time": 0.196,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-07",
+          "agent_id": "agent-2",
+          "score": 51.2,
+          "explanation": "fallback: analytic headroom [rtt 0ms -0]",
+          "reasoning_time": 0.197,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 0.292
+        },
+        {
+          "job_id": "job-08",
+          "agent_id": "agent-2",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 1 gpu, agent has 0",
+          "reasoning_time": 0.196,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-09",
+          "agent_id": "agent-2",
+          "score": 31.6,
+          "explanation": "fallback: job needs a DTN this agent lacks",
+          "reasoning_time": 0.196,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-10",
+          "agent_id": "agent-2",
+          "score": 75.2,
+          "explanation": "fallback: analytic headroom [rtt 0ms -0]",
+          "reasoning_time": 0.203,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 0.293
+        },
+        {
+          "job_id": "job-11",
+          "agent_id": "agent-2",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 16 core, agent has 8",
+          "reasoning_time": 0.202,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-12",
+          "agent_id": "agent-2",
+          "score": 60.8,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.198,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-13",
+          "agent_id": "agent-2",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 1 gpu, agent has 0 [rtt 0ms -0]",
+          "reasoning_time": 0.197,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 0.285
+        },
+        {
+          "job_id": "job-14",
+          "agent_id": "agent-2",
+          "score": 30.2,
+          "explanation": "fallback: job needs a DTN this agent lacks",
+          "reasoning_time": 0.196,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-15",
+          "agent_id": "agent-2",
+          "score": 75.2,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.196,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        }
+      ],
+      "summary": {
+        "jobs": 15,
+        "llm": 0,
+        "fallback": 15,
+        "mean_reasoning_time": 0.234,
+        "mean_rtt_ms": 0.3
+      }
+    },
+    "agent-3": {
+      "agent_id": "agent-3",
+      "model": "gpt-oss-20b",
+      "endpoint": "https://ai.fabric-testbed.net/v1",
+      "latency_aware": true,
+      "bids": [
+        {
+          "job_id": "job-01",
+          "agent_id": "agent-3",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 20 core, agent has 16",
+          "reasoning_time": 0.11,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-02",
+          "agent_id": "agent-3",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 384 ram, agent has 128 [rtt 0ms -0]",
+          "reasoning_time": 0.044,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 0.037
+        },
+        {
+          "job_id": "job-03",
+          "agent_id": "agent-3",
+          "score": 32.7,
+          "explanation": "fallback: analytic headroom [rtt 27ms -14]",
+          "reasoning_time": 0.044,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 27.472
+        },
+        {
+          "job_id": "job-04",
+          "agent_id": "agent-3",
+          "score": 33.2,
+          "explanation": "fallback: job needs a DTN this agent lacks",
+          "reasoning_time": 0.047,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-05",
+          "agent_id": "agent-3",
+          "score": 67.5,
+          "explanation": "fallback: analytic headroom [rtt 0ms -0]",
+          "reasoning_time": 0.048,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 0.053
+        },
+        {
+          "job_id": "job-06",
+          "agent_id": "agent-3",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 28 core, agent has 16 [rtt 27ms -14]",
+          "reasoning_time": 0.043,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 27.398
+        },
+        {
+          "job_id": "job-07",
+          "agent_id": "agent-3",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 256 ram, agent has 128",
+          "reasoning_time": 0.042,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-08",
+          "agent_id": "agent-3",
+          "score": 46.4,
+          "explanation": "fallback: analytic headroom [rtt 0ms -0]",
+          "reasoning_time": 0.043,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 0.023
+        },
+        {
+          "job_id": "job-09",
+          "agent_id": "agent-3",
+          "score": 11.9,
+          "explanation": "fallback: job needs a DTN this agent lacks [rtt 27ms -14]",
+          "reasoning_time": 0.047,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 27.45
+        },
+        {
+          "job_id": "job-10",
+          "agent_id": "agent-3",
+          "score": 65.5,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.047,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-11",
+          "agent_id": "agent-3",
+          "score": 36.2,
+          "explanation": "fallback: analytic headroom [rtt 0ms -0]",
+          "reasoning_time": 0.053,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 0.048
+        },
+        {
+          "job_id": "job-12",
+          "agent_id": "agent-3",
+          "score": 0.0,
+          "explanation": "fallback: infeasible \u2014 needs 256 ram, agent has 128 [rtt 27ms -14]",
+          "reasoning_time": 0.043,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 27.433
+        },
+        {
+          "job_id": "job-13",
+          "agent_id": "agent-3",
+          "score": 42.4,
+          "explanation": "fallback: analytic headroom",
+          "reasoning_time": 0.042,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": -1.0
+        },
+        {
+          "job_id": "job-14",
+          "agent_id": "agent-3",
+          "score": 23.2,
+          "explanation": "fallback: job needs a DTN this agent lacks [rtt 0ms -0]",
+          "reasoning_time": 0.043,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 0.027
+        },
+        {
+          "job_id": "job-15",
+          "agent_id": "agent-3",
+          "score": 51.4,
+          "explanation": "fallback: analytic headroom [rtt 27ms -14]",
+          "reasoning_time": 0.049,
+          "source": "fallback",
+          "error": "ModelHTTPError: status_code: 401, model_name: gpt-oss-20b, body: {'message': 'Authentication Error, Invalid proxy server token passed. Received API Key = sk-...",
+          "rtt_ms": 27.41
+        }
+      ],
+      "summary": {
+        "jobs": 15,
+        "llm": 0,
+        "fallback": 15,
+        "mean_reasoning_time": 0.05,
+        "mean_rtt_ms": 13.7
+      }
+    }
+  },
+  "winners": {
+    "job-01": "agent-1",
+    "job-02": "agent-2",
+    "job-03": "agent-3",
+    "job-04": "agent-2",
+    "job-05": "agent-2",
+    "job-06": "agent-1",
+    "job-07": "agent-2",
+    "job-08": "agent-3",
+    "job-09": "agent-2",
+    "job-10": "agent-2",
+    "job-11": "agent-1",
+    "job-12": "agent-2",
+    "job-13": "agent-3",
+    "job-14": "agent-2",
+    "job-15": "agent-2"
+  },
+  "totals": {
+    "llm": 0,
+    "fallback": 45,
+    "mean_reasoning_time": 0.112
+  }
+}

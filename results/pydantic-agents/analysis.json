@@ -1,0 +1,198 @@
+{
+ "blind": {
+  "seeds": 6,
+  "mean_rtt": 38.46,
+  "median_rtt": 15.954,
+  "iqr": [
+   0.023,
+   90.469
+  ],
+  "cross_rate": 0.667,
+  "cross": 48,
+  "jobs": 72,
+  "win": 86.74,
+  "bytype": {
+   "dtn": {
+    "rtt": 7.99,
+    "cross": 6,
+    "n": 12
+   },
+   "small": {
+    "rtt": 57.56,
+    "cross": 12,
+    "n": 12
+   },
+   "ram_bound": {
+    "rtt": 35.66,
+    "cross": 12,
+    "n": 18
+   },
+   "gpu": {
+    "rtt": 52.0,
+    "cross": 6,
+    "n": 12
+   },
+   "cpu_bound": {
+    "rtt": 39.83,
+    "cross": 12,
+    "n": 18
+   }
+  }
+ },
+ "k=0.25": {
+  "seeds": 6,
+  "mean_rtt": 28.87,
+  "median_rtt": 7.9885,
+  "iqr": [
+   0.019,
+   71.97425
+  ],
+  "cross_rate": 0.5,
+  "cross": 36,
+  "jobs": 72,
+  "win": 79.4,
+  "bytype": {
+   "dtn": {
+    "rtt": 7.99,
+    "cross": 6,
+    "n": 12
+   },
+   "small": {
+    "rtt": 0.01,
+    "cross": 0,
+    "n": 12
+   },
+   "ram_bound": {
+    "rtt": 35.66,
+    "cross": 12,
+    "n": 18
+   },
+   "gpu": {
+    "rtt": 52.0,
+    "cross": 6,
+    "n": 12
+   },
+   "cpu_bound": {
+    "rtt": 39.83,
+    "cross": 12,
+    "n": 18
+   }
+  },
+  "cross_count": {
+   "W": 21.0,
+   "p": 0.0312
+  },
+  "wilcoxon": {
+   "W": 21.0,
+   "p": 0.0312
+  },
+  "cross_z": {
+   "z": 2.03,
+   "p": 0.0425
+  }
+ },
+ "k=0.5": {
+  "seeds": 6,
+  "mean_rtt": 28.65,
+  "median_rtt": 0.023,
+  "iqr": [
+   0.019,
+   71.97425
+  ],
+  "cross_rate": 0.486,
+  "cross": 35,
+  "jobs": 72,
+  "win": 74.86,
+  "bytype": {
+   "dtn": {
+    "rtt": 6.66,
+    "cross": 5,
+    "n": 12
+   },
+   "small": {
+    "rtt": 0.01,
+    "cross": 0,
+    "n": 12
+   },
+   "ram_bound": {
+    "rtt": 35.66,
+    "cross": 12,
+    "n": 18
+   },
+   "gpu": {
+    "rtt": 52.0,
+    "cross": 6,
+    "n": 12
+   },
+   "cpu_bound": {
+    "rtt": 39.83,
+    "cross": 12,
+    "n": 18
+   }
+  },
+  "cross_count": {
+   "W": 21.0,
+   "p": 0.0312
+  },
+  "wilcoxon": {
+   "W": 21.0,
+   "p": 0.0312
+  },
+  "cross_z": {
+   "z": 2.19,
+   "p": 0.0284
+  }
+ },
+ "k=1.0": {
+  "seeds": 6,
+  "mean_rtt": 27.54,
+  "median_rtt": 0.023,
+  "iqr": [
+   0.01225,
+   71.97425
+  ],
+  "cross_rate": 0.417,
+  "cross": 30,
+  "jobs": 72,
+  "win": 72.97,
+  "bytype": {
+   "dtn": {
+    "rtt": 0.02,
+    "cross": 0,
+    "n": 12
+   },
+   "small": {
+    "rtt": 0.01,
+    "cross": 0,
+    "n": 12
+   },
+   "ram_bound": {
+    "rtt": 35.66,
+    "cross": 12,
+    "n": 18
+   },
+   "gpu": {
+    "rtt": 52.0,
+    "cross": 6,
+    "n": 12
+   },
+   "cpu_bound": {
+    "rtt": 39.83,
+    "cross": 12,
+    "n": 18
+   }
+  },
+  "cross_count": {
+   "W": 21.0,
+   "p": 0.0312
+  },
+  "wilcoxon": {
+   "W": 21.0,
+   "p": 0.0312
+  },
+  "cross_z": {
+   "z": 3.01,
+   "p": 0.0026
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "agent_id": "agent-1",
+  "kind": "cpu-heavy",
+  "load": 0.25,
+  "capacities": {
+    "core": 32,
+    "ram": 64,
+    "disk": 500,
+    "gpu": 0
+  },
+  "dtns": []
+}

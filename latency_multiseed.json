@@ -1,0 +1,37 @@
+[
+  {
+    "seed": 1,
+    "blind_rtt": 38.9,
+    "aware_rtt": 27.5,
+    "blind_cross": 0.667,
+    "aware_cross": 0.417
+  },
+  {
+    "seed": 2,
+    "blind_rtt": 37.8,
+    "aware_rtt": 28.9,
+    "blind_cross": 0.667,
+    "aware_cross": 0.5
+  },
+  {
+    "seed": 3,
+    "blind_rtt": 37.6,
+    "aware_rtt": 28.9,
+    "blind_cross": 0.583,
+    "aware_cross": 0.5
+  },
+  {
+    "seed": 4,
+    "blind_rtt": 37.6,
+    "aware_rtt": 27.5,
+    "blind_cross": 0.583,
+    "aware_cross": 0.417
+  },
+  {
+    "seed": 5,
+    "blind_rtt": 36.5,
+    "aware_rtt": 28.9,
+    "blind_cross": 0.583,
+    "aware_cross": 0.5
+  }
+]

@@ -1,0 +1,127 @@
+{
+ "pydantic-agents": {
+  "blind": {
+   "mean_rtt": 38.461,
+   "median_rtt": 15.954,
+   "cross_rate": 0.667,
+   "win": 86.74,
+   "pct_vs_blind": 0.0
+  },
+  "k=0.25": {
+   "mean_rtt": 28.871,
+   "median_rtt": 7.9885,
+   "cross_rate": 0.5,
+   "win": 79.4,
+   "pct_vs_blind": 24.9,
+   "wilcoxon_p": 0.0312,
+   "cross_z_p": 0.0425
+  },
+  "k=0.5": {
+   "mean_rtt": 28.649,
+   "median_rtt": 0.023,
+   "cross_rate": 0.486,
+   "win": 74.86,
+   "pct_vs_blind": 25.5,
+   "wilcoxon_p": 0.0312,
+   "cross_z_p": 0.0284
+  },
+  "k=1.0": {
+   "mean_rtt": 27.542,
+   "median_rtt": 0.023,
+   "cross_rate": 0.417,
+   "win": 72.97,
+   "pct_vs_blind": 28.4,
+   "wilcoxon_p": 0.0312,
+   "cross_z_p": 0.0026
+  }
+ },
+ "pydantic-agents-2": {
+  "blind": {
+   "mean_rtt": 75.85,
+   "median_rtt": 39.637,
+   "cross_rate": 0.656,
+   "win": 87.11,
+   "pct_vs_blind": 0.0
+  },
+  "k=0.25": {
+   "mean_rtt": 51.576,
+   "median_rtt": 0.027,
+   "cross_rate": 0.478,
+   "win": 73.32,
+   "pct_vs_blind": 32.0,
+   "wilcoxon_p": 0.0312,
+   "cross_z_p": 0.0161
+  },
+  "k=0.5": {
+   "mean_rtt": 50.696,
+   "median_rtt": 0.027,
+   "cross_rate": 0.456,
+   "win": 71.32,
+   "pct_vs_blind": 33.2,
+   "wilcoxon_p": 0.0312,
+   "cross_z_p": 0.0069
+  },
+  "k=1.0": {
+   "mean_rtt": 48.062,
+   "median_rtt": 0.027,
+   "cross_rate": 0.422,
+   "win": 67.79,
+   "pct_vs_blind": 36.6,
+   "wilcoxon_p": 0.0312,
+   "cross_z_p": 0.0017
+  }
+ },
+ "pydantic-agents-3": {
+  "blind": {
+   "mean_rtt": 11.699,
+   "median_rtt": 0.226,
+   "cross_rate": 0.7,
+   "win": 87.39,
+   "pct_vs_blind": 0.0
+  },
+  "k=0.25": {
+   "mean_rtt": 10.408,
+   "median_rtt": 0.226,
+   "cross_rate": 0.678,
+   "win": 84.51,
+   "pct_vs_blind": 11.0,
+   "wilcoxon_p": 0.125,
+   "cross_z_p": 0.7474
+  },
+  "k=0.5": {
+   "mean_rtt": 9.112,
+   "median_rtt": 0.16,
+   "cross_rate": 0.611,
+   "win": 81.59,
+   "pct_vs_blind": 22.1,
+   "wilcoxon_p": 0.0312,
+   "cross_z_p": 0.2095
+  },
+  "k=1.0": {
+   "mean_rtt": 8.453,
+   "median_rtt": 0.094,
+   "cross_rate": 0.544,
+   "win": 77.4,
+   "pct_vs_blind": 27.7,
+   "wilcoxon_p": 0.0312,
+   "cross_z_p": 0.0314
+  }
+ },
+ "pooled": {
+  "k=0.25": {
+   "wilcoxon_p": 0.0,
+   "cross_z_p": 0.006,
+   "pct_vs_blind": 27.7
+  },
+  "k=0.5": {
+   "wilcoxon_p": 0.0,
+   "cross_z_p": 0.0004,
+   "pct_vs_blind": 29.7
+  },
+  "k=1.0": {
+   "wilcoxon_p": 0.0,
+   "cross_z_p": 0.0,
+   "pct_vs_blind": 33.2
+  }
+ }
+}

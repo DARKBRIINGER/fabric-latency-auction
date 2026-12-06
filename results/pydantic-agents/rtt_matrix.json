@@ -1,0 +1,11 @@
+{
+ "agent-1|agent-1": 0.023,
+ "agent-1|agent-2": 16.49,
+ "agent-1|agent-3": 103.972,
+ "agent-2|agent-1": 15.954,
+ "agent-2|agent-2": 0.01,
+ "agent-2|agent-3": 90.496,
+ "agent-3|agent-1": 103.507,
+ "agent-3|agent-2": 90.469,
+ "agent-3|agent-3": 0.019
+}

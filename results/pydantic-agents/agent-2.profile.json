@@ -1,0 +1,12 @@
+{
+  "agent_id": "agent-2",
+  "kind": "memory-heavy",
+  "load": 0.1,
+  "capacities": {
+    "core": 8,
+    "ram": 512,
+    "disk": 1000,
+    "gpu": 0
+  },
+  "dtns": []
+}

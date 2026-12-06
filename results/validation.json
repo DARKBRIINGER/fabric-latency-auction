@@ -1,0 +1,14 @@
+{
+  "note": "Independent check of our RTT measurement against FABRIC OWL (GPS/PTP one-way latency). 24-hour series, 60 s sampling, downloaded 2026-12-03.",
+  "pair": "STAR-TOKY",
+  "ours_rtt_ms": 157.8,
+  "owl": {
+    "fwd_mean_ms": 82.876, "fwd_sd": 0.025, "fwd_n": 1438,
+    "rev_mean_ms": 75.395, "rev_sd": 2.762, "rev_p95": 82.592, "rev_max": 137.608, "rev_n": 1436,
+    "rtt_mean_ms": 158.271
+  },
+  "delta_ms": 0.471,
+  "delta_pct": 0.30,
+  "asymmetry_ms": 7.481,
+  "source": "https://public-metrics.fabric-testbed.net/latency"
+}

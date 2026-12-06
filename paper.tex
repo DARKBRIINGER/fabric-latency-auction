@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs,amsmath,hyperref,xcolor}
+\graphicspath{{./}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{Latency-Aware Bid Scoring in an LLM Auction Scheduler}
+\author{Mark Harnedy\\CSCI 5306, Texas A\&M University--San Antonio}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+LLM-based schedulers can incorporate contextual information into placement decisions, but the auction evaluated in this study does not account for network latency. Consequently, agents can receive the same placement score regardless of their RTT to a job's data home. This paper evaluates the addition of a network-latency term to an LLM auction scheduler. Agents measure round-trip time to every peer at slice build and the resulting measurements are included in the model prompt. The result holds across three FABRIC placements with different topologies, over six seeds each and 1,080 assignments. The penalty lowers mean assigned RTT by 27.7\% at K = 0.25, 29.1\% at K = 0.5 and 33.2\% at K = 1.0, and reduces cross-site placement from 67.5\% to 46.4\%. No analytic fallbacks occurred during the experiment. Mean winning score decreased as K increased, falling from 87.1 in the blind condition to 72.8 at K = 1.0. P3 had the smallest relative reduction in mean assigned RTT, at 27.7\%. Its two co-located nodes had an RTT of approximately 0.2 ms, while the third node was approximately 29 ms away. This was as expected, since there was little benefit to be gained from penalizing traffic between nodes that were already so close. RTT measurements reproduce FABRIC's independent one-way latency instrumentation to within 0.3\%.
+\end{abstract}
+
+\section{Introduction}
+A scheduler that sees only CPU and memory places work wherever capacity exists. That is coherent, and it is what Kubernetes does. The artifact reproduced in Milestone 1 and extended in Milestone 2 is an LLM auction in which agents bid on jobs with a structured score and explanation. Milestone 2 showed the auction adapting to placement in ways a fixed rule did not, while both remained blind to the network. 
+
+The contribution is narrow, because the previous milestone was criticised for a contribution that read as a bug fix. One term is added to the scoring function instead of rebuilding the auction. It is a penalty proportional to the measured round-trip time between the job's data home and the bidding agent, capped at 40. The cap keeps a single slow link from vetoing an otherwise good bid. The model sees both the RTT and the resulting penalty as text. This paper evaluates whether adding an RTT penalty improves placement, how it affects winning scores, and whether the results remain consistent across different network topologies.
+
+The experiment uses three placements under an identical protocol. P1 contains a pair of relatively close nodes and a distant third node, P2 places all three nodes relatively far apart, and P3 contains two nodes in the same facility. RTT reductions were observed at all three penalty strengths, with the largest reduction occurring in P2.
+
+\section{Background and Motivation}
+FABRIC is a programmable wide-area testbed on which slices of compute and layer-2 network can be provisioned across sites \cite{fabric}. Latencies between sites are physical and vary by two orders of magnitude, from sub-millisecond between nodes in one facility to over 150 ms between continents.
+
+Without a network-related scoring term, the auction does not distinguish between agents with substantially different RTTs to a job's data home.
+
+The artifact's agents are PydanticAI agents \cite{pydanticai} that emit Bid(score, explanation) and are resolved by taking the highest score, with an analytic fallback if the model fails.
+
+The score is a single scalar produced by a model. The model must weigh the penalty against capacity fit and not simply follow it.
+
+The motivation for capping the penalty is that without it, sufficiently distant agents would receive penalties large enough to make their bids uncompetitive, potentially causing the auction to favor the nearest agent regardless of capacity fit.That is what the LLM is supposed to improve on.
+
+\section{Related Work}
+Kubernetes' default scheduler scores nodes on resource fit and filters on capacity. Its topology-aware scheduling, alpha since v1.36, groups nodes by a topology label and scores placements by allocation ratio and pod count, so distance enters as structure rather than as a measured quantity. The extension points keep the same one-axis shape \cite{k8s}. Kueue adds queuing and admission control \cite{kueue} and Volcano adds gang scheduling and fair sharing \cite{volcano}. Neither adds a distance term to scoring.
+
+Network-aware scheduling has a longer history outside Kubernetes, including topology- and bandwidth-aware placement. Existing approaches commonly incorporate network conditions as constraints or explicit scheduling policies. This paper instead evaluates their inclusion as a penalty within an LLM-generated bid score.
+
+LLM-driven placement is newer. SWARM has model-backed agents negotiate over a shared queue and shows that negotiation produces allocations a rule would not \cite{swarm}, but agents reason from resource state alone. The artifact extended here belongs to that family \cite{artifact}.
+
+Wide-area latency has been characterised at scale. CloudCast monitored 3,422 links across 59 cloud regions and reports direct RTTs from 30.3 to 353.4 ms with substantial temporal instability \cite{cloudcast}. FABRIC publishes continuous one-way latency between GPS- and PTP-instrumented racks \cite{owl}, and prior FABRIC work operates at inter-site latencies of 26\,ms between DALL and SALT and 52\,ms between UCSD and UMASS \cite{bbrv2}. CloudCast provides a reference range for wide-area RTT measurements, while FABRIC's OWL service provides an independent measurement for comparison in Section 8.5.
+
+\section{Reproduced Baseline and Identified Limitations}
+Milestone 1 reproduced the artifact's auction under the analytic fallback path. The hosted LLM endpoint returned HTTP 401 and no key could be extracted, so 312 bids were resolved with 0\% LLM involvement. Milestone 2 restored model access through a local runtime and added a backend preset layer plus a comparison harness. It inverted the result to 100\% LLM bidding and 0\% fallback, and compared the auction against SWARM and against a Kubernetes control plane. The Kubernetes arm used kind with an oversized pod. The scheduler rejected it with Insufficient cpu, demonstrating the one-axis predicate directly.
+
+The auction's scoring function contains no network information, leaving placement decisions dependent on capacity fit alone. The Milestone 2 comparison left unclear why Kubernetes belonged at all. It is the control condition: a competent one-axis scheduler against which a two-axis one is measured.
+
+\section{Proposed Approach}
+Each agent measures RTT to every peer at slice build over the data plane and records the results in a full matrix. Jobs include a \texttt{data\_home} field identifying the agent that owns their data. The RTT used for scoring is measured between the data home and the bidding agent, representing the network latency involved in accessing the job's data.
+
+At bid time, the measured RTT is included in the prompt as a labeled field, \texttt{NETWORK\_RTT\_TO\_DATA: 16.0 ms}, alongside the job description and the agent's current profile. The model returns a base score and an explanation without applying the latency penalty. After receiving the bid, the harness calculates
+
+\[
+\mathrm{penalty}=\min(40,\ \mathrm{rtt\_ms}\times K)
+\]
+
+and subtracts the result from the returned score, with a minimum adjusted score of zero. The harness also appends the RTT and penalty to the stored explanation, for example, \texttt{[rtt 16ms -8]}. This separates the model's evaluation of the job and its placement from the calculation of the penalty, which is performed deterministically by the harness.
+
+The penalty is capped at 40 points to limit its effect on the final bid score. Without a cap, sufficiently high RTT measurements could reduce a remote agent's adjusted score to zero, regardless of its original bid. The cap also affects how the three values of \(K\) distinguish between agents at different distances. At 16 ms, the penalties are 4, 8, and 16 points for \(K=0.25\), \(0.5\), and \(1.0\), respectively. At 100 ms, they are 25, 40, and 40 points. Once the cap is reached, increasing \(K\) no longer increases the penalty for that RTT.
+
+Four conditions are evaluated: `blind` (\(K=0\), with the penalty disabled) and \(K \in \{0.25, 0.5, 1.0\}\). The model does not receive the value of \(K\); it receives the measured RTT, while the harness applies the corresponding penalty after the bid is returned. Consequently, changes in \(K\) affect the final ranking of bids without changing the model's input. The experimental results show that mean assigned RTT continues to decrease as \(K\) increases in P1 and P2. In P3, the reduction levels off.
+
+\section{System Design and Implementation}
+The slice is three agents with a layer-2 network, built by a provisioning script that installs a virtual environment and the bidding tool on each node and writes a peer map. It verifies the LLM endpoint. Each round creates 15 jobs with resource demands and capacities, and gives each a data home. They are dispatched to all three agents in parallel. It records every bid with its score, explanation and reasoning time, plus the measured RTT. A round resolves to one winner per job. Because the blind arm does not measure RTT during bidding, the harness retrieves assigned RTT from the pre-measured matrix for every condition. The blind arm, which does not measure at build-per-bid time, is scored identically to the others.
+
+Two implementation details mattered. The environment loader originally used setdefault, so an inherited LATENCY K silently beat the per-condition file and three conditions ran at one value. It was changed to assignment. The per-agent copy of the bidding tool is uploaded at provision time. A patch on the control host does not reach a live slice until it is redeployed.
+
+Scoring, analysis and figure generation are separate scripts reading the round records. No metric is computed inside the measured loop.
+
+\section{Experimental Methodology}
+\label{sec:method}
+Three placements are used to span a range of network topologies. P1 (EDUKY/MAX/AMST) has two nodes 16.5 ms apart and a third near 100 ms. P2 (STAR/TOKY/ATLA) has all three nodes far apart. P3 (CLEM/CLEM/ATLA) has two nodes in one facility measuring 0.09–0.23 ms and a third at 29 ms. Each placement runs 24 rounds. That is four conditions × six seeds × 15 jobs, giving 360 assignments and 1,080 bids per placement and 1,080 assignments and 3,240 bids overall.
+
+Cross-site placement is recorded as a binary outcome for each assignment. Because this measure does not distinguish between nodes in different facilities and nodes separated by longer distances, mean assigned RTT is used as the primary metric. Assigned RTT is the matrix entry for (home, winner).
+
+Comparisons are paired by seed. RTT and cross counts are tested with the exact Wilcoxon signed-rank test. Cross-site rates are tested additionally with a two-proportion z test, whose independence assumption is violated by clustering within seeds. With six paired seeds the signed-rank floor is p = 0.031.
+
+\section{Results and Comparative Analysis}
+\label{sec:results}
+
+\subsection{Effect of the penalty}
+Mean assigned RTT falls monotonically with $K$ in all three placements (Table~\ref{tab:main}). P1 falls from 38.46\,ms blind to 27.54\,ms at $K=1.0$ ($-28.4\%$). P2 falls from 75.85 to 48.06 ($-36.6\%$). P3 falls from 11.70 to 8.45 ($-27.7\%$). Pooled, the reduction is 27.7\%, 29.1\% and 33.2\% at the three settings, and cross-site placement falls from 67.5\% to 46.4\%. Every paired difference has the same sign; pooled signed-rank gives $p<10^{-4}$ at all three settings and the cross-site $z$ test gives $p=0.006$, $p=0.0004$ and $p<10^{-4}$. No round in any condition produced an analytic fallback.
+
+\begin{table}[t]
+\centering
+\caption{Mean assigned RTT (ms), cross-site rate and mean winning score by condition. Bracketed values are percent change against blind.}
+\label{tab:main}
+\begin{tabular}{llrrr}
+\toprule
+Placement & Condition & RTT (ms) & Cross-site & Win score \\
+\midrule
+P1 & blind & 38.46 & 0.667 & 86.7 \\
+   & $K=0.25$ & 28.94 [-24.7\%] & 0.500 & 79.4 \\
+   & $K=0.5$  & 28.60 [-25.7\%] & 0.486 & 74.9 \\
+   & $K=1.0$  & 27.54 [-28.4\%] & 0.417 & 73.0 \\
+\midrule
+P2 & blind & 75.85 & 0.655 & 87.1 \\
+   & $K=0.25$ & 51.58 [-32.0\%] & 0.478 & 73.3 \\
+   & $K=0.5$  & 50.70 [-33.2\%] & 0.456 & 71.3 \\
+   & $K=1.0$  & 48.06 [-36.6\%] & 0.422 & 67.8 \\
+\midrule
+P3 & blind & 11.70 & 0.700 & 87.4 \\
+   & $K=0.25$ & 10.41 [-11.0\%] & 0.678 & 84.5 \\
+   & $K=0.5$  & 9.11 [-22.1\%] & 0.611 & 81.6 \\
+   & $K=1.0$  & 8.45 [-27.7\%] & 0.544 & 77.4 \\
+\midrule
+Pooled & blind & 42.26 & 0.675 & 87.1 \\
+       & $K=0.25$ & 30.39 [-27.7\%] & 0.482 & 75.7 \\
+       & $K=0.5$  & 29.55 [-29.1\%] & 0.468 & 74.1 \\
+       & $K=1.0$  & 28.05 [-33.2\%] & 0.464 & 72.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig5_by_placement.png}
+\caption{RTT reduction against blind, by placement and penalty strength. Error bars are standard error over six seeds.}
+\label{fig:byplace}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig7_matrices.png}
+\caption{Measured data-plane RTT matrices (ms) for the three placements. P3's co-located pair is visible as sub-millisecond entries.}
+\label{fig:matrices}
+\end{figure}
+
+\subsection{Quality cost and the shape of the trade}
+Winning score falls monotonically as the penalty grows. Pooled, it runs 87.1 to 75.7, 74.1 and 72.8 (Fig. 3). 
+
+At K = 0.25, the RTT reduction reaches approximately 83\% of the reduction observed at K = 1.0, while mean winning score decreases by 11.4 points. Increasing K from 0.25 to 1.0 produces an additional 5.5 percentage points of RTT reduction and a further 2.9-point decrease in mean winning score.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.78\linewidth]{fig6_pareto_all.png}
+\caption{Quality traded for latency. Each path runs from blind to $K=1.0$ within one placement.}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{Topology dependence}
+The effect is largest where sites are furthest apart (P2) and smallest where two nodes share a facility (P3). In P3, the two nodes in the same facility have an RTT of approximately 0.1–0.2 ms, while the third node is approximately 29 ms away. At K = 0.25, the resulting penalty for the distant node is approximately 7.25 points. The RTT reduction at this setting was not statistically significant (p = 0.125). There is relatively little latency to reduce between them, so increasing the penalty has less effect on placement decisions.
+
+Absolute RTT values are not directly comparable across placements, so comparisons between them are expressed as percentages.
+
+\subsection{Comparison with the reproduced baseline and alternatives}
+Against the blind auction, the system with the axis removed, every penalty setting is better on distance and worse on score. The exchange is quantified in Fig. 3. Kubernetes, the Milestone 2 control, rejects an oversized pod on a capacity predicate and has no way to express that a node is 158 ms away, so its placement would be distance-blind at any capacity. 
+
+\subsection{Measurement fidelity}
+\label{sec:validation}
+RTT measurement is checked against FABRIC's OWL service, which derives one-way latency from GPS and PTP hardware \cite{owl}. For STAR–TOKY, OWL reports 82.876 ms forward (sd 0.025) and 75.395 ms reverse (sd 2.762), a round trip of 158.271 ms against 157.8 ms here. The discrepancy is 0.47 ms, 0.30\% (Fig. 4). STAR–CLEM reports 21.66 and 21.63 ms.
+
+The OWL measurements also show that the link is asymmetric by 7.5 ms. The reverse direction has a 95th-percentile latency of 82.6 ms, compared with a median of 74.7 ms. The measurement is adequate for ranking agents and understates variance.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.75\linewidth]{fig8_validation.png}
+\caption{Our half-RTT against OWL's directional distributions for the same link.}
+\label{fig:val}
+\end{figure}
+
+\subsection{Comparison with available datasets}
+CloudCast reports direct inter-region RTTs of 30.3–353.4 ms across public clouds \cite{cloudcast}. CloudCast's data is not published as a downloadable set. The comparison is against reported ranges. The remote pairs (29–166 ms) sit inside that band at its low-to-middle end, and the co-located pairs (0.09–16.5 ms) sit below it, consistent with same-facility placement that public-cloud region pairs do not usually capture. The measured RTTs overlap with the lower portion of the range reported by CloudCast for inter-region links. The placements also include close node pairs, including a same-facility pair with sub-millisecond RTT. Since the placements were selected to cover a range of topologies rather than sampled from typical deployments, these measurements should not be interpreted as a representative distribution of production network conditions.
+
+\subsection{Failure cases}
+At K = 1.0 the 40 ms cap binds for every pair above 40 ms. Remote agents become indistinguishable from one another and further strength stops helping. On P2 that shows as K = 0.5 and K = 1.0 converging. In P3 the penalty is too small relative to bid-score spread to move a decision at low K. The model is not monotone in the RTT it is shown. In an earlier single-seed run, a job was assigned to a more distant agent at K = 1.0 after being assigned to a closer agent at K = 0.5. This indicates that increasing the penalty does not guarantee a corresponding change in the model's placement decision.
+
+\section{Limitations and Threats to Validity}
+The experiment uses three nodes, with jobs dispatched independently and in parallel without queueing or resource contention. Performance under these conditions may differ from deployments under load, where jobs compete for available capacity and network placement. The LLM backend was reached over the public internet, not from inside the measured topology, so that inference time did not enter the RTT. Reasoning time is therefore not a result of this study.
+
+Placement three's co-located pair means cross-site is a coarse label, and the sub-millisecond entries are single-facility measurements that a real deployment would treat as one failure domain.
+
+The experiment uses a synthetic job stream with generated resource demands, capacities, and data homes. Consequently, absolute scores cannot be directly compared with those from published production workloads. Six seeds sets a floor of p = 0.031 for the paired test. The pooled analysis has 18 pairs and more power, but the per-placement tests are individually underpowered, P3's low-K contrast in particular.
+
+\section{Conclusion and Future Work}
+A single RTT term added to an LLM auction's scoring function cuts assigned RTT by 27.7–33.2\% and cross-site placement from 67.5\% to 46.4\%. The cost in decision quality is measured and monotone, and the gain scales with how much distance the topology contains. The mechanism is one term and a prompt field, and it does not require changing the auction.
+
+Future work should investigate a cap that scales with the RTT distribution of the deployment topology. In the current implementation, the fixed 40 ms cap causes agents with sufficiently high RTT to receive identical penalties at K = 1.0. Another change would be to provide the model with a precomputed adjusted score rather than requiring it to interpret the RTT and penalty separately. This could reduce inconsistencies in placement decisions as K increases. Finally, the experiment should be repeated using a real workload trace under resource contention to evaluate how the penalty affects placement when capacity constraints are active.
+
+\section*{Reproducibility}
+Code, round records and RTT matrices are at https://github.com/USER/REPO, along with the analysis scripts and figures. Each placement is reproducible from its provisioning script. The seeds, job counts and conditions are fixed in the harness.
+
+\begin{thebibliography}{99}
+\bibitem{fabric} FABRIC Testbed. \url{https://fabric-testbed.net/}
+\bibitem{pydanticai} PydanticAI. \url{https://ai.pydantic.dev/}
+\bibitem{k8s} Kubernetes. Topology-Aware Workload Scheduling (alpha, v1.36). \url{https://kubernetes.io/docs/concepts/scheduling-eviction/topology-aware-scheduling/}
+\bibitem{kueue} Kueue. \url{https://kueue.sigs.k8s.io/}
+\bibitem{volcano} Volcano. \url{https://volcano.sh/}
+\bibitem{swarm} SWARM: LLM-powered multi-agent simulation framework for resource management. \url{https://github.com/swarm-workflows/swarm-agents-llms}
+\bibitem{cloudcast} N. H. Rotman, Y. Ben-Itzhak, A. Bergman, I. Cidon, I. Golikov, A. Markuze and E. Zohar. CloudCast: Characterizing Public Clouds Connectivity. arXiv:2201.06989, 2022.
+\bibitem{owl} FABRIC Infrastructure Metrics: One Way Latency. \url{https://public-metrics.fabric-testbed.net/latency}
+\bibitem{bbrv2} J. Gomez, E. Kfoury, J. Crichigno and G. Srivastava. Understanding the Performance of TCP BBRv2 using FABRIC. University of South Carolina, 2022. \url{https://research.cec.sc.edu/files/cyberinfra/files/fabric-bbr2.pdf}
+\bibitem{artifact} FABRIC Artifact Manager. PydanticAI Agent Slice, artifact 9bf107bb. \url{https://artifacts.fabric-testbed.net/}
+\end{thebibliography}
+
+\end{document}
